@@ -251,7 +251,23 @@ const I18N = {
     "subs.empty.title": "لا طلبات بعد.",
     "subs.empty.text": "ستظهر هنا طلبات تسجيل المناديب فور وصولها.",
     "subs.error.load": "تعذّر تحميل الطلبات. حاول تحديث الصفحة.",
-    "subs.signout": "تسجيل الخروج"
+    "subs.signout": "تسجيل الخروج",
+    "subs.edit": "تعديل",
+    "subs.edit.title": "تعديل الطلب",
+    "subs.delete": "حذف",
+    "subs.delete.confirm": "تأكيد الحذف؟",
+    "subs.save": "حفظ",
+    "subs.saving": "جارٍ الحفظ…",
+    "subs.cancel": "إلغاء",
+    "subs.saved": "تم حفظ التعديلات.",
+    "subs.deleted": "تم حذف الطلب.",
+    "subs.error.save": "تعذّر حفظ التعديلات. حاول مرة أخرى.",
+    "subs.error.delete": "تعذّر حذف الطلب. حاول مرة أخرى.",
+    "subs.status": "الحالة",
+    "subs.status.new": "جديد",
+    "subs.status.contacted": "تم التواصل",
+    "subs.status.accepted": "مقبول",
+    "subs.status.rejected": "مرفوض"
   },
   en: {
     "meta.title": "Nitaq — Every courier. Every route. One screen.",
@@ -487,6 +503,22 @@ const I18N = {
     "subs.empty.title": "No registrations yet.",
     "subs.empty.text": "Courier registrations will appear here as soon as they arrive.",
     "subs.error.load": "Could not load registrations. Try refreshing the page.",
-    "subs.signout": "Sign out"
+    "subs.signout": "Sign out",
+    "subs.edit": "Edit",
+    "subs.edit.title": "Edit registration",
+    "subs.delete": "Delete",
+    "subs.delete.confirm": "Confirm delete?",
+    "subs.save": "Save",
+    "subs.saving": "Saving…",
+    "subs.cancel": "Cancel",
+    "subs.saved": "Changes saved.",
+    "subs.deleted": "Registration deleted.",
+    "subs.error.save": "Could not save changes. Try again.",
+    "subs.error.delete": "Could not delete the registration. Try again.",
+    "subs.status": "Status",
+    "subs.status.new": "New",
+    "subs.status.contacted": "Contacted",
+    "subs.status.accepted": "Accepted",
+    "subs.status.rejected": "Rejected"
   }
 };
