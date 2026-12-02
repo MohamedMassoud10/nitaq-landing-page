@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="orbit">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نطاق — كل مندوب. كل مسار. في شاشة واحدة.</title>
+  <meta name="description" content="نطاق منصة متعددة المستأجرين لشركات التوصيل: إدارة المناديب والمركبات والمستندات والرواتب والأداء في مكان واحد، بالعربية والإنجليزية.">
+  <meta name="theme-color" content="#0b2239">
+  <!--
+    Apply the persisted language / theme before first paint, so the page
+    never flashes Arabic/Orbit and then switches. main.js re-applies the
+    same values once it loads.
+  -->
+  <script>
+    try {
+      var _lang = localStorage.getItem("nitaq-lang") || "ar";
+      var _theme = localStorage.getItem("nitaq-theme") || "orbit";
+      document.documentElement.lang = _lang;
+      document.documentElement.dir = _lang === "ar" ? "rtl" : "ltr";
+      document.documentElement.setAttribute("data-theme", _theme);
+    } catch (e) { /* storage unavailable: defaults in <html> apply */ }
+  </script>
+  <!-- Fonts: one Arabic + one Latin face per identity, exactly as the PDFs specify.
+       Orbit: IBM Plex Sans Arabic / Inter · Palm: Almarai / DM Sans ·
+       Atlas: Readex Pro / JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Almarai:wght@400;700;800&family=DM+Sans:wght@400;500;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS (Play CDN for this static deliverable; see README.md for
+       the compiled production build). Colours point at CSS variables so
+       the three themes switch without rebuilding Tailwind. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: "var(--color-bg)", surface: "var(--color-surface)",
+            ink: "var(--color-ink)", muted: "var(--color-muted)",
+            primary: "var(--color-primary)",
+            "primary-strong": "var(--color-primary-strong)",
+            "primary-soft": "var(--color-primary-soft)",
+            accent: "var(--color-accent)",
+            "accent-strong": "var(--color-accent-strong)",
+            border: "var(--color-border)", hero: "var(--color-hero-bg)"
+          },
+          fontFamily: {
+            sans: ["var(--font-ar)", "var(--font-latin)", "system-ui", "sans-serif"],
+            mono: ["var(--font-mono)", "ui-monospace", "monospace"]
+          },
+          maxWidth: { container: "var(--container)" }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="font-sans">
+  <a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+  <!-- ============================ Header ============================ -->
+  <header class="site-header">
+    <nav class="mx-auto flex max-w-container items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8" aria-label="Main">
+      <!-- Logo: inline-start in both directions (top-right in Arabic,
+           top-left in English), exactly as the identity PDFs place it. -->
+      <a href="#top" class="flex items-center gap-3" aria-label="Nitaq — نطاق">
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="3.5"/>
+          <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="3.5"/>
+          <circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="3.5"/>
+          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+          <circle cx="40" cy="10" r="3.5" fill="var(--color-accent)"/>
+        </svg>
+        <span class="flex flex-col leading-none">
+          <span class="logo-word" lang="en">Nitaq</span>
+          <span class="text-sm font-bold text-muted">نطاق</span>
+        </span>
+      </a>
+
+      <!-- Desktop navigation -->
+      <ul class="hidden items-center gap-7 lg:flex">
+        <li><a class="nav-link" href="#features" data-i18n="nav.features">المزايا</a></li>
+        <li><a class="nav-link" href="#how" data-i18n="nav.how">كيف تعمل</a></li>
+        <li><a class="nav-link" href="#audiences" data-i18n="nav.audiences">لمن نطاق؟</a></li>
+        <li><a class="nav-link" href="#pricing" data-i18n="nav.pricing">الأسعار</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Theme switcher: Orbit / Palm / Atlas -->
+        <div class="theme-switcher hidden sm:inline-flex" role="group" data-i18n-aria="nav.theme.label" aria-label="الهوية البصرية">
+          <button type="button" data-theme-btn="orbit" aria-pressed="true">Orbit</button>
+          <button type="button" data-theme-btn="palm" aria-pressed="false">Palm</button>
+          <button type="button" data-theme-btn="atlas" aria-pressed="false">Atlas</button>
+        </div>
+        <!-- Language toggle: always shows the *other* language -->
+        <button type="button" id="lang-toggle" class="btn btn-secondary !min-h-0 !py-2 !px-3 text-sm" aria-label="تغيير اللغة إلى الإنجليزية">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>
+          <span data-lang-label>English</span>
+        </button>
+        <a href="#demo" class="btn btn-primary hidden !min-h-0 !py-2.5 md:inline-flex" data-i18n="nav.demo">اطلب عرضًا تجريبيًا</a>
+        <!-- Mobile menu button -->
+        <button type="button" id="menu-toggle" class="btn btn-secondary !min-h-0 !px-3 !py-2 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="nav.menu" aria-label="القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile navigation panel -->
+    <div id="mobile-menu" class="hidden border-t border-border bg-surface px-4 py-4 lg:hidden">
+      <ul class="flex flex-col gap-1">
+        <li><a class="nav-link block py-2" href="#features" data-i18n="nav.features">المزايا</a></li>
+        <li><a class="nav-link block py-2" href="#how" data-i18n="nav.how">كيف تعمل</a></li>
+        <li><a class="nav-link block py-2" href="#audiences" data-i18n="nav.audiences">لمن نطاق؟</a></li>
+        <li><a class="nav-link block py-2" href="#pricing" data-i18n="nav.pricing">الأسعار</a></li>
+        <li><a class="nav-link block py-2" href="#demo" data-i18n="nav.demo">اطلب عرضًا تجريبيًا</a></li>
+      </ul>
+      <div class="theme-switcher mt-4 sm:hidden" role="group" data-i18n-aria="nav.theme.label" aria-label="الهوية البصرية">
+        <button type="button" data-theme-btn="orbit" aria-pressed="true">Orbit</button>
+        <button type="button" data-theme-btn="palm" aria-pressed="false">Palm</button>
+        <button type="button" data-theme-btn="atlas" aria-pressed="false">Atlas</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ Hero ============================ -->
+    <section class="hero section" id="top" aria-labelledby="hero-title">
+      <div class="relative mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p class="hero-badge"><span aria-hidden="true">●</span><span data-i18n="hero.badge">لشركات التوصيل في السعودية</span></p>
+            <h1 id="hero-title" class="mt-6 text-4xl font-extrabold leading-[1.2] sm:text-5xl lg:text-[2.75rem] xl:text-6xl" data-i18n="hero.title">كل مندوب. كل مسار. في شاشة واحدة.</h1>
+            <p class="lead mt-6" data-i18n="hero.subtitle">أدر شركة التوصيل من مكان واحد: المناديب والمركبات والمستندات والرواتب والأداء — بلا جداول مبعثرة، وبلا مفاجآت في نهاية الشهر.</p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#demo" class="btn btn-primary"><span data-i18n="hero.cta.primary">اطلب عرضًا تجريبيًا</span><svg class="flip-rtl" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a href="#features" class="btn btn-ghost" data-i18n="hero.cta.secondary">استكشف المزايا</a>
+            </div>
+            <p class="mt-4 text-sm font-semibold text-white/70" data-i18n="hero.note">إعداد خلال يوم واحد · بلا بطاقة ائتمانية للتجربة</p>
+          </div>
+
+          <!-- Dashboard mockup: built in HTML/CSS (no screenshot), using
+               the demo's own figures. The motif behind it changes theme. -->
+          <div class="relative">
+            <!-- Orbit motif: concentric rings with an amber dot -->
+            <svg class="hero-motif hero-motif--orbit absolute -top-10 -end-6 w-72 opacity-30 sm:w-96" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+              <circle cx="200" cy="200" r="190" stroke="#12b5a5" stroke-width="6"/>
+              <circle cx="200" cy="200" r="140" stroke="#f5a623" stroke-width="6"/>
+              <circle cx="200" cy="200" r="90" stroke="#12b5a5" stroke-width="6"/>
+              <circle cx="200" cy="200" r="45" stroke="#f5a623" stroke-width="6"/>
+              <circle cx="330" cy="80" r="14" fill="#f5a623"/>
+            </svg>
+            <!-- Palm motif: five fronds fanning from one point -->
+            <svg class="hero-motif hero-motif--palm absolute -top-10 -end-6 w-72 opacity-30 sm:w-96" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+              <path d="M200 380 C120 300 80 200 80 60" stroke="#c9a227" stroke-width="6"/>
+              <path d="M200 380 C160 290 140 190 140 60" stroke="#ffffff" stroke-width="6"/>
+              <path d="M200 380 V60" stroke="#c9a227" stroke-width="6"/>
+              <path d="M200 380 C240 290 260 190 260 60" stroke="#ffffff" stroke-width="6"/>
+              <path d="M200 380 C280 300 320 200 320 60" stroke="#c9a227" stroke-width="6"/>
+            </svg>
+            <!-- Atlas motif: pink frame with an X on the grid -->
+            <svg class="hero-motif hero-motif--atlas absolute -top-6 -end-4 w-64 opacity-90 sm:w-80" viewBox="0 0 320 180" fill="none" aria-hidden="true">
+              <rect x="20" y="20" width="280" height="140" stroke="#ff3d8b" stroke-width="8"/>
+              <path d="M20 20 L300 160 M300 20 L20 160" stroke="#ff3d8b" stroke-width="3"/>
+            </svg>
+
+            <div class="mockup relative">
+              <div class="mockup__bar">
+                <span class="mockup__dot" aria-hidden="true"></span><span class="mockup__dot" aria-hidden="true"></span><span class="mockup__dot" aria-hidden="true"></span>
+                <span class="ms-2 font-mono text-xs font-semibold text-muted" lang="en" dir="ltr">app.nitaq.sa/dashboard</span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h2 class="text-xl font-extrabold" data-i18n="hero.mockup.title">لوحة التحكم الرئيسية</h2>
+                    <p class="mt-1 text-sm text-muted" data-i18n="hero.mockup.subtitle">نظرة عامة على الأسطول — اليوم</p>
+                  </div>
+                  <span class="chip chip--active"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="hero.mockup.active">نشط</span></span>
+                </div>
+                <div class="mt-5 grid grid-cols-3 gap-3">
+                  <div class="stat-card card !shadow-none p-3 text-center"><p class="num text-2xl font-bold sm:text-3xl">142</p><p class="mt-1 text-xs font-bold text-muted" data-i18n="hero.mockup.couriers">مندوب نشط</p></div>
+                  <div class="stat-card stat-card--accent card !shadow-none p-3 text-center"><p class="num text-2xl font-bold sm:text-3xl">3,284</p><p class="mt-1 text-xs font-bold text-muted" data-i18n="hero.mockup.orders">طلب اليوم</p></div>
+                  <div class="stat-card stat-card--ink card !shadow-none p-3 text-center"><p class="num text-2xl font-bold sm:text-3xl">87</p><p class="mt-1 text-xs font-bold text-muted" data-i18n="hero.mockup.late">طلب متأخر</p></div>
+                </div>
+                <figure class="mt-5">
+                  <figcaption class="text-sm font-bold" data-i18n="hero.mockup.chart">الطلبات في آخر 14 يومًا</figcaption>
+                  <svg class="mt-3 w-full" viewBox="0 0 400 120" role="img" aria-label="Rising line chart of orders over the last 14 days" preserveAspectRatio="none">
+                    <polyline points="0,95 40,85 80,90 120,70 160,78 200,55 240,62 280,40 320,48 360,22 400,12" fill="none" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="400" cy="12" r="6" fill="var(--color-accent)"/>
+                    <circle cx="0" cy="95" r="6" fill="var(--color-accent)"/>
+                  </svg>
+                </figure>
+                <ul class="mt-2">
+                  <li class="mockup__row"><span class="avatar" aria-hidden="true">أ</span><span class="flex-1"><span class="block font-bold" data-i18n="hero.mockup.rider1">أحمد القحطاني</span><span class="block text-xs text-muted"><span data-i18n="hero.mockup.trip">رحلة</span> <span class="num">4582</span></span></span><span class="chip chip--active"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="hero.mockup.active">نشط</span></span></li>
+                  <li class="mockup__row"><span class="avatar" aria-hidden="true">خ</span><span class="flex-1"><span class="block font-bold" data-i18n="hero.mockup.rider2">خالد العتيبي</span><span class="block text-xs text-muted"><span data-i18n="hero.mockup.trip">رحلة</span> <span class="num">4581</span></span></span><span class="chip chip--idle"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="hero.mockup.idle">متوقف</span></span></li>
+                </ul>
+                <p class="mt-4 flex items-center gap-2 text-xs font-bold text-muted"><span class="inline-block h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span><span data-i18n="hero.mockup.updated">آخر تحديث قبل دقيقتين</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platforms strip -->
+    <section class="border-b border-border bg-surface" aria-labelledby="platforms-title">
+      <div class="mx-auto max-w-container px-4 py-8 text-center sm:px-6 lg:px-8">
+        <h2 id="platforms-title" class="eyebrow" data-i18n="platforms.title">يعمل مع منصات التوصيل التي تعمل عليها أصلًا</h2>
+        <ul class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <li class="chip text-base !px-5 !py-2" lang="ar">هنقرستيشن <span class="text-muted" lang="en">HungerStation</span></li>
+          <li class="chip text-base !px-5 !py-2" lang="ar">جاهز <span class="text-muted" lang="en">Jahez</span></li>
+          <li class="chip text-base !px-5 !py-2" lang="ar">كيتا <span class="text-muted" lang="en">Keeta</span></li>
+          <li class="chip text-base !px-5 !py-2" lang="ar">نينجا <span class="text-muted" lang="en">Ninja</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ Features ============================ -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <p class="eyebrow" data-i18n="features.eyebrow">المزايا</p>
+          <h2 id="features-title" class="mt-3 text-3xl font-extrabold sm:text-4xl" data-i18n="features.title">كل ما يحتاجه مدير الأسطول</h2>
+          <p class="lead mt-4" data-i18n="features.subtitle">ست أدوات تغطي يومك كاملًا — من رفع تقرير المنصة صباحًا، إلى اعتماد الرواتب آخر الشهر.</p>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Feature 1: live operations -->
+          <article class="card card--hover reveal p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-strong" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="10" stroke-dasharray="3 3"/></svg></span>
+            <h3 class="mt-5 text-xl font-extrabold" data-i18n="feature.1.title">عمليات مباشرة</h3>
+            <p class="mt-2 leading-8 text-muted" data-i18n="feature.1.desc">ارفع ملفات المنصات وشاهد التأخير والقبول والتقييم لكل مندوب، أسبوعًا بأسبوع.</p>
+          </article>
+          <!-- Feature 2: document expiry -->
+          <article class="card card--hover reveal p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-strong" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg></span>
+            <h3 class="mt-5 text-xl font-extrabold" data-i18n="feature.2.title">انتهاء المستندات</h3>
+            <p class="mt-2 leading-8 text-muted" data-i18n="feature.2.desc">تنبيهات الإقامة والرخصة والتأمين والاستمارة قبل انتهائها — حتى لا يعمل أي مندوب بمستند غير سارٍ.</p>
+          </article>
+          <!-- Feature 3: fleet handover -->
+          <article class="card card--hover reveal p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-strong" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v8M3 16h18M3 16v2a1 1 0 0 0 1 1h1a2 2 0 0 0 4 0h6a2 2 0 0 0 4 0h1a1 1 0 0 0 1-1v-2"/><circle cx="7.5" cy="18.5" r="1.6"/><circle cx="16.5" cy="18.5" r="1.6"/></svg></span>
+            <h3 class="mt-5 text-xl font-extrabold" data-i18n="feature.3.title">تسليم الأسطول</h3>
+            <p class="mt-2 leading-8 text-muted" data-i18n="feature.3.desc">سجل تسليم بست صور عند كل تغيير مركبة، مع سجل صيانة بالعداد وتنبيهات الزيت والإصلاح.</p>
+          </article>
+          <!-- Feature 4: payroll chain -->
+          <article class="card card--hover reveal p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-strong" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+            <h3 class="mt-5 text-xl font-extrabold" data-i18n="feature.4.title">سلسلة الرواتب</h3>
+            <p class="mt-2 leading-8 text-muted" data-i18n="feature.4.desc">إعداد ثم اعتماد ثم إرسال. تُحسب الرواتب من التقارير اليومية، وتصل القسائم إلى تطبيق المندوب.</p>
+          </article>
+          <!-- Feature 5: geofenced attendance -->
+          <article class="card card--hover reveal p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-strong" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <h3 class="mt-5 text-xl font-extrabold" data-i18n="feature.5.title">حضور بنطاق جغرافي</h3>
+            <p class="mt-2 leading-8 text-muted" data-i18n="feature.5.desc">تسجيل الحضور داخل النطاق فقط، مع سيلفي مباشر موثّق — في المقر أو في موقع العميل.</p>
+          </article>
+          <!-- Feature 6: Arabic & English -->
+          <article class="card card--hover reveal p-6">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-strong" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></span>
+            <h3 class="mt-5 text-xl font-extrabold" data-i18n="feature.6.title">عربي وإنجليزي</h3>
+            <p class="mt-2 leading-8 text-muted" data-i18n="feature.6.desc">دعم كامل لليمين واليسار بنقرة واحدة — للمدير والمحاسب والمندوب، باللغة التي يفضلها كل واحد.</p>
+          </article>
+        </div>
+
+        <!-- Everything else in the platform, from the demo's feature map -->
+        <div class="card mt-8 p-6 reveal sm:p-8">
+          <h3 class="text-lg font-extrabold" data-i18n="features.more.title">وأكثر من ذلك في المنصة</h3>
+          <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <li class="flex items-start gap-2"><span class="mt-1 inline-block h-2.5 w-2.5 flex-none rounded-full bg-accent" aria-hidden="true"></span><span data-i18n="features.more.1">ترتيب أفضل المناديب مع شهادات وتهنئة</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 inline-block h-2.5 w-2.5 flex-none rounded-full bg-accent" aria-hidden="true"></span><span data-i18n="features.more.2">رسائل جماعية عبر التطبيق وواتساب</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 inline-block h-2.5 w-2.5 flex-none rounded-full bg-accent" aria-hidden="true"></span><span data-i18n="features.more.3">خطابات رسمية تُملأ تلقائيًا من ملف المندوب</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 inline-block h-2.5 w-2.5 flex-none rounded-full bg-accent" aria-hidden="true"></span><span data-i18n="features.more.4">توريد عمالة ومواقع عملاء وورديات</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 inline-block h-2.5 w-2.5 flex-none rounded-full bg-accent" aria-hidden="true"></span><span data-i18n="features.more.5">فواتير المنصات وربحية كل مندوب</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1 inline-block h-2.5 w-2.5 flex-none rounded-full bg-accent" aria-hidden="true"></span><span data-i18n="features.more.6">توظيف برابط تقديم واحد ومسار واضح</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ How it works ============================ -->
+    <section class="section bg-surface" id="how" aria-labelledby="how-title">
+      <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <p class="eyebrow" data-i18n="how.eyebrow">كيف تعمل</p>
+          <h2 id="how-title" class="mt-3 text-3xl font-extrabold sm:text-4xl" data-i18n="how.title">من أول مندوب إلى أول راتب — في أربع خطوات</h2>
+          <p class="lead mt-4" data-i18n="how.subtitle">لا مشروع تقني طويل، ولا إعداد معقّد. تبدأ بشركتك، وينمو الباقي معك.</p>
+        </div>
+        <ol class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <li class="card card--hover reveal relative p-6">
+            <span class="num flex h-11 w-11 items-center justify-center rounded-full bg-ink text-lg font-bold text-white" aria-hidden="true">1</span>
+            <h3 class="mt-5 text-lg font-extrabold" data-i18n="step.1.title">أنشئ شركتك وأضف مناديبك</h3>
+            <p class="mt-2 leading-8 text-muted" data-i18n="step.1.desc">أضف المناديب يدويًا أو باستيراد Excel، وشارك رابط التقديم العام لاستقبال طلبات التوظيف.</p>
+          </li>
+          <li class="card card--hover reveal relative p-6">
+            <span class="num flex h-11 w-11 items-center justify-center rounded-full bg-ink text-lg font-bold text-white" aria-hidden="true">2</span>
+            <h3 class="mt-5 text-lg font-extrabold" data-i18n="step.2.title">ارفع تقارير المنصات</h3>
+            <p class="mt-2 leading-8 text-muted" data-i18n="step.2.desc">أفلت ملف Excel أو CSV من هنقرستيشن أو جاهز أو كيتا أو نينجا، ويطابق نطاق كل مندوب برقمه تلقائيًا.</p>
+          </li>
+          <li class="card card--hover reveal relative p-6">
+            <span class="num flex h-11 w-11 items-center justify-center rounded-full bg-ink text-lg font-bold text-white" aria-hidden="true">3</span>
+            <h3 class="mt-5 text-lg font-extrabold" data-i18n="step.3.title">تابع التشغيل لحظة بلحظة</h3>
+            <p class="mt-2 leading-8 text-muted" data-i18n="step.3.desc">القبول والتأخير والتقييم والمستندات والحضور والأسطول — كلها في لوحة واحدة، مع تنبيه لما يحتاج تدخلك.</p>
+          </li>
+          <li class="card card--hover reveal relative p-6">
+            <span class="num flex h-11 w-11 items-center justify-center rounded-full bg-primary-strong text-lg font-bold text-white" aria-hidden="true">4</span>
+            <h3 class="mt-5 text-lg font-extrabold" data-i18n="step.4.title">اعتمد الرواتب وأرسلها</h3>
+            <p class="mt-2 leading-8 text-muted" data-i18n="step.4.desc">راجع الكشف، اعتمده من المحاسب ثم المالك، وأرسله. تصل القسيمة إلى تطبيق المندوب في اليوم نفسه.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================ Who it's for ============================ -->
+    <section class="section" id="audiences" aria-labelledby="audiences-title">
+      <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <p class="eyebrow" data-i18n="audiences.eyebrow">لمن نطاق؟</p>
+          <h2 id="audiences-title" class="mt-3 text-3xl font-extrabold sm:text-4xl" data-i18n="audiences.title">منصة واحدة، وكل طرف يرى ما يخصه</h2>
+          <p class="lead mt-4" data-i18n="audiences.subtitle">المدير يرى الصورة الكاملة، والمندوب يرى يومه، والمتجر يرى أسطولًا يعتمد عليه.</p>
+        </div>
+        <div class="mt-12 grid gap-5 lg:grid-cols-3">
+          <article class="card card--hover reveal p-6 sm:p-8">
+            <h3 class="text-xl font-extrabold" data-i18n="audience.1.title">شركات التوصيل</h3>
+            <p class="mt-3 leading-8 text-muted" data-i18n="audience.1.desc">للمدير والمحاسب والمشرف: تحكم كامل في المناديب والمركبات والرواتب، بلا أوراق وبلا ملفات مبعثرة.</p>
+            <ul class="mt-5 space-y-3">
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="audience.1.1">تقارير المنصات الأربع في مكان واحد</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="audience.1.2">تنبيهات المستندات والصيانة قبل فوات الأوان</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="audience.1.3">ربحية كل مندوب وفواتير كل منصة</span></li>
+            </ul>
+          </article>
+          <article class="card card--hover reveal p-6 sm:p-8">
+            <h3 class="text-xl font-extrabold" data-i18n="audience.2.title">المناديب</h3>
+            <p class="mt-3 leading-8 text-muted" data-i18n="audience.2.desc">لتطبيق المندوب: يومه واضح من الصباح — طلباته وهدفه وقسائمه ومستنداته ورسائل الشركة.</p>
+            <ul class="mt-5 space-y-3">
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="audience.2.1">طلبات اليوم والهدف والتقييم</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="audience.2.2">قسائم الرواتب والمستحقات التقديرية</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="audience.2.3">المستندات والحضور بالسيلفي</span></li>
+            </ul>
+          </article>
+          <article class="card card--hover reveal p-6 sm:p-8">
+            <h3 class="text-xl font-extrabold" data-i18n="audience.3.title">المتاجر والمنصات</h3>
+            <p class="mt-3 leading-8 text-muted" data-i18n="audience.3.desc">للشركاء الذين يعتمدون على التوصيل: أسطول جاهز ومنضبط، والتزام بالمواعيد يظهر في الأرقام.</p>
+            <ul class="mt-5 space-y-3">
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="audience.3.1">مناديب جاهزون ومؤهلون</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="audience.3.2">التزام بالوقت وقبول مرتفع</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="audience.3.3">فواتير شهرية واضحة لكل منصة</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ Stats / social proof ============================ -->
+    <section class="section section--dark" aria-labelledby="stats-title">
+      <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <p class="eyebrow !text-white/80" data-i18n="stats.eyebrow">أرقام من العرض التجريبي</p>
+          <h2 id="stats-title" class="mt-3 text-3xl font-extrabold sm:text-4xl" data-i18n="stats.title">أرقام تتكلم قبل الكلام</h2>
+          <p class="lead mt-4" data-i18n="stats.subtitle">هذه أرقام شركة سويفت إكسبريس في العرض التجريبي — مثال حي على ما تراه في لوحتك من اليوم الأول.</p>
+        </div>
+        <dl class="mt-12 grid gap-5 text-center sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal flex flex-col rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6">
+            <dt class="order-2 mt-2 block text-sm font-bold text-white/70" data-i18n="stat.1.label">مندوب نشط</dt>
+            <dd class="num order-1 text-4xl font-bold sm:text-5xl" data-count="142" data-i18n="stat.1.value">142</dd>
+          </div>
+          <div class="reveal flex flex-col rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6">
+            <dt class="order-2 mt-2 block text-sm font-bold text-white/70" data-i18n="stat.2.label">طلب في اليوم</dt>
+            <dd class="num order-1 text-4xl font-bold sm:text-5xl" data-count="3284" data-i18n="stat.2.value">3,284</dd>
+          </div>
+          <div class="reveal flex flex-col rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6">
+            <dt class="order-2 mt-2 block text-sm font-bold text-white/70" data-i18n="stat.3.label">من الطلبات في الوقت</dt>
+            <dd class="num order-1 text-4xl font-bold sm:text-5xl" data-count="94.1" data-decimals="1" data-suffix="%" data-i18n="stat.3.value">94.1%</dd>
+          </div>
+          <div class="reveal flex flex-col rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6">
+            <dt class="order-2 mt-2 block text-sm font-bold text-white/70" data-i18n="stat.4.label">شركة تعمل على نطاق</dt>
+            <dd class="num order-1 text-4xl font-bold sm:text-5xl" data-count="38" data-i18n="stat.4.value">38</dd>
+          </div>
+        </dl>
+        <figure class="mx-auto mt-12 max-w-2xl text-center reveal">
+          <blockquote class="text-xl font-bold leading-relaxed sm:text-2xl">“<span data-i18n="quote.text">أخيرًا صارت عندي صورة واحدة واضحة عن كل مندوب وكل طلب، بدل عشر جداول مبعثرة في كل مكان.</span>”</blockquote>
+          <figcaption class="mt-4 text-sm font-bold text-white/70"><span data-i18n="quote.author">مدير أسطول — شركة توصيل في الرياض</span> · <span class="text-white/50" data-i18n="quote.note">مثال توضيحي — يُستبدل باقتباس عميل حقيقي</span></figcaption>
+        </figure>
+        <p class="mt-8 text-center text-xs text-white/50" data-i18n="stats.note">الأرقام أعلاه من بيانات تجريبية افتراضية في العرض، وتُستبدل بأرقامك عند الإطلاق.</p>
+      </div>
+    </section>
+
+    <!-- ============================ Pricing ============================ -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <p class="eyebrow" data-i18n="pricing.eyebrow">الأسعار</p>
+          <h2 id="pricing-title" class="mt-3 text-3xl font-extrabold sm:text-4xl" data-i18n="pricing.title">باقات شهرية بسيطة</h2>
+          <p class="lead mt-4" data-i18n="pricing.subtitle">اختر ما يناسب حجم أسطولك اليوم، وغيّر الباقة متى كبرت. بلا رسوم خفية.</p>
+        </div>
+        <div class="mt-12 grid gap-5 lg:grid-cols-3">
+          <!-- Starter -->
+          <article class="card card--hover reveal flex flex-col p-6 sm:p-8">
+            <h3 class="text-xl font-extrabold" data-i18n="plan.1.name">المبتدئة</h3>
+            <p class="mt-2 text-muted" data-i18n="plan.1.desc">للشركات الناشئة التي تبدأ أول أسطول لها.</p>
+            <p class="mt-6"><span class="num text-5xl font-bold" data-i18n="plan.1.price">490</span> <span class="font-bold text-muted" data-i18n="plan.1.period">ر.س / شهريًا</span></p>
+            <ul class="mt-6 flex-1 space-y-3">
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.1.1">حتى 50 مندوبًا</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.1.2">تقارير المنصات الأربع</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.1.3">تنبيهات المستندات</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.1.4">عربي وإنجليزي</span></li>
+            </ul>
+            <a href="#demo" class="btn btn-secondary mt-8 w-full" data-i18n="plan.cta">ابدأ الآن</a>
+          </article>
+          <!-- Business (most popular) -->
+          <article class="card card--hover reveal relative flex flex-col border-2 !border-primary p-6 shadow-lg sm:p-8" aria-label="Business — most popular">
+            <p class="absolute -top-3.5 start-6 rounded-full bg-accent px-3 py-1 text-xs font-extrabold text-ink" data-i18n="plan.popular">الأكثر طلبًا</p>
+            <h3 class="text-xl font-extrabold" data-i18n="plan.2.name">الأعمال</h3>
+            <p class="mt-2 text-muted" data-i18n="plan.2.desc">للشركات التي تدير أسطولًا يعمل كل يوم.</p>
+            <p class="mt-6"><span class="num text-5xl font-bold" data-i18n="plan.2.price">1,490</span> <span class="font-bold text-muted" data-i18n="plan.2.period">ر.س / شهريًا</span></p>
+            <ul class="mt-6 flex-1 space-y-3">
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.2.1">حتى 250 مندوبًا</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.2.2">كل مزايا المبتدئة</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.2.3">الرواتب والحضور الجغرافي</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.2.4">ترتيب أفضل المناديب والرسائل الجماعية</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.2.5">الخطابات الرسمية وتوريد العمالة</span></li>
+            </ul>
+            <a href="#demo" class="btn btn-primary mt-8 w-full" data-i18n="plan.cta">ابدأ الآن</a>
+          </article>
+          <!-- Enterprise -->
+          <article class="card card--hover reveal flex flex-col p-6 sm:p-8">
+            <h3 class="text-xl font-extrabold" data-i18n="plan.3.name">المؤسسات</h3>
+            <p class="mt-2 text-muted" data-i18n="plan.3.desc">للعمليات الكبيرة والمتعددة الفروع.</p>
+            <p class="mt-6"><span class="text-5xl font-bold" data-i18n="plan.3.price">مخصص</span> <span class="font-bold text-muted" data-i18n="plan.3.period">حسب احتياجك</span></p>
+            <ul class="mt-6 flex-1 space-y-3">
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.3.1">مناديب غير محدودين</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.3.2">فروع وصلاحيات متقدمة</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.3.3">دعم ذو أولوية وتدريب الفريق</span></li>
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="plan.3.4">تقارير وربحية مخصصة</span></li>
+            </ul>
+            <a href="#demo" class="btn btn-secondary mt-8 w-full" data-i18n="plan.cta">ابدأ الآن</a>
+          </article>
+        </div>
+        <p class="mt-8 text-center text-sm text-muted" data-i18n="pricing.note">جميع الباقات تشمل النسخ الاحتياطي اليومي وسجل النشاط. الأسعار بالريال السعودي ولا تشمل ضريبة القيمة المضافة.</p>
+      </div>
+    </section>
+
+    <!-- ============================ Demo request ============================ -->
+    <section class="section bg-surface" id="demo" aria-labelledby="demo-title">
+      <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
+          <div class="reveal">
+            <p class="eyebrow" data-i18n="demo.eyebrow">اطلب عرضًا تجريبيًا</p>
+            <h2 id="demo-title" class="mt-3 text-3xl font-extrabold sm:text-4xl" data-i18n="demo.title">شاهد نطاق يعمل على بيانات شركتك</h2>
+            <p class="lead mt-4" data-i18n="demo.subtitle">اترك بياناتك، وسنرتب لك جلسة عرض قصيرة على لوحة شركتك — بلا التزام، وبلا بطاقة ائتمانية.</p>
+            <ul class="mt-8 space-y-3">
+              <li class="flex gap-2"><span class="text-primary-strong" aria-hidden="true">✓</span><span data-i18n="demo.privacy">بياناتك تُستخدم فقط للتواصل بشأن العرض التجريبي.</span></li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <form id="demo-form" class="card p-6 sm:p-8" novalidate>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div class="field">
+                  <label for="demo-name" data-i18n="demo.name">الاسم الكامل</label>
+                  <input id="demo-name" name="name" type="text" required autocomplete="name" data-i18n-placeholder="demo.name.ph" placeholder="مثال: عبدالله آل سعود">
+                  <p class="field__error" data-error-for="demo-name" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="demo-company" data-i18n="demo.company">اسم الشركة</label>
+                  <input id="demo-company" name="company" type="text" required autocomplete="organization" data-i18n-placeholder="demo.company.ph" placeholder="مثال: سويفت إكسبريس">
+                  <p class="field__error" data-error-for="demo-company" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="demo-email" data-i18n="demo.email">البريد الإلكتروني للعمل</label>
+                  <input id="demo-email" name="email" type="email" required autocomplete="email" inputmode="email" dir="ltr" class="text-start" data-i18n-placeholder="demo.email.ph" placeholder="name@company.sa">
+                  <p class="field__error" data-error-for="demo-email" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="demo-phone" data-i18n="demo.phone">الجوال (اختياري)</label>
+                  <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" class="text-start" data-i18n-placeholder="demo.phone.ph" placeholder="05xxxxxxxx">
+                  <p class="field__error" data-error-for="demo-phone" role="alert"></p>
+                </div>
+                <div class="field sm:col-span-2">
+                  <label for="demo-size" data-i18n="demo.size">حجم الأسطول</label>
+                  <select id="demo-size" name="fleet_size" required>
+                    <option value="1-50" data-i18n="demo.size.1">حتى 50 مندوبًا</option>
+                    <option value="51-250" selected data-i18n="demo.size.2">51 – 250 مندوبًا</option>
+                    <option value="250+" data-i18n="demo.size.3">أكثر من 250 مندوبًا</option>
+                  </select>
+                  <p class="field__error" data-error-for="demo-size" role="alert"></p>
+                </div>
+                <div class="field sm:col-span-2">
+                  <label for="demo-message" data-i18n="demo.message">أخبرنا عن احتياجك (اختياري)</label>
+                  <textarea id="demo-message" name="message" rows="4" data-i18n-placeholder="demo.message.ph" placeholder="مثال: ندير 120 مندوبًا على ثلاث منصات، ونريد متابعة الرواتب والمستندات في مكان واحد."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary mt-6 w-full" data-i18n="demo.submit">أرسل طلب العرض</button>
+            </form>
+            <div id="demo-success" class="card hidden p-6 text-center sm:p-8" role="status">
+              <p class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-2xl text-primary-strong" aria-hidden="true">✓</p>
+              <h3 class="mt-4 text-xl font-extrabold" data-i18n="demo.success.title">وصل طلبك، شكرًا لك.</h3>
+              <p class="mt-2 leading-8 text-muted" data-i18n="demo.success.text">سيتواصل معك فريق نطاق خلال يوم عمل لترتيب جلسة العرض.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ Footer ============================ -->
+  <footer class="site-footer section--dark" aria-label="Footer">
+    <div class="mx-auto max-w-container px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <a href="#top" class="flex items-center gap-3" aria-label="Nitaq — نطاق">
+            <svg class="logo-mark logo-mark--on-dark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="3.5"/>
+              <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="3.5"/>
+              <circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="3.5"/>
+              <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+              <circle cx="40" cy="10" r="3.5" fill="var(--color-accent)"/>
+            </svg>
+            <span class="flex flex-col leading-none"><span class="logo-word" lang="en">Nitaq</span><span class="text-sm font-bold text-white/70">نطاق</span></span>
+          </a>
+          <p class="mt-4 max-w-xs leading-8 text-white/70" data-i18n="footer.about">منصة متعددة المستأجرين لشركات التوصيل — المناديب والمركبات والمستندات والرواتب والأداء في مكان واحد.</p>
+        </div>
+        <nav aria-label="Product">
+          <h3 class="font-extrabold text-white" data-i18n="footer.product">المنتج</h3>
+          <ul class="mt-4 space-y-3">
+            <li><a href="#features" data-i18n="nav.features">المزايا</a></li>
+            <li><a href="#how" data-i18n="nav.how">كيف تعمل</a></li>
+            <li><a href="#pricing" data-i18n="nav.pricing">الأسعار</a></li>
+            <li><a href="#demo" data-i18n="nav.demo">اطلب عرضًا تجريبيًا</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h3 class="font-extrabold text-white" data-i18n="footer.company">الشركة</h3>
+          <ul class="mt-4 space-y-3">
+            <li><a href="#audiences" data-i18n="nav.audiences">لمن نطاق؟</a></li>
+            <li><a href="#demo" data-i18n="nav.demo">اطلب عرضًا تجريبيًا</a></li>
+            <li><a href="#top" lang="en" dir="ltr">nitaq.sa</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3 class="font-extrabold text-white" data-i18n="footer.contact">تواصل معنا</h3>
+          <address class="mt-4 space-y-3 not-italic leading-8 text-white/70">
+            <p><a href="mailto:ops@nitaq.sa" lang="en" dir="ltr">ops@nitaq.sa</a></p>
+            <p><a href="https://nitaq.sa" lang="en" dir="ltr">nitaq.sa</a></p>
+            <p data-i18n="footer.city">الرياض، المملكة العربية السعودية</p>
+          </address>
+        </div>
+      </div>
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-sm text-white/60 sm:flex-row">
+        <p data-i18n="footer.rights">© 2026 نطاق. جميع الحقوق محفوظة.</p>
+        <p data-i18n="footer.demo.note">موقع تجريبي ببيانات افتراضية.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
