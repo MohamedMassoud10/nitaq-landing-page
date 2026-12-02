@@ -139,10 +139,12 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
 .section--dark .lead { color: var(--color-on-dark-muted); }
 
 /* --- Header --------------------------------------------------------------- */
+/* Solid background (not translucent): on a phone, form text scrolling
+   under a see-through sticky header shows through sliced in half at the
+   header's bottom edge, which looks broken. Solid hides it cleanly. */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  backdrop-filter: blur(12px);
+  background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 .nav-link {
@@ -213,7 +215,17 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
 [data-theme="atlas"] .avatar { border-radius: 0; }
 
 /* --- Forms ---------------------------------------------------------------- */
+/* scroll-margin: when a field is focused (e.g. after a validation error)
+   the browser scrolls it into view — without this it lands hidden under
+   the sticky header on a phone. */
+.field { scroll-margin-top: 5.5rem; }
 .field label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+/* Native checkboxes/radios: explicit size + theme accent colour so they
+   render the same size and aligned with their label on every phone. */
+.field input[type="checkbox"], .field input[type="radio"] {
+  flex: none; width: 1.25rem; height: 1.25rem; margin: 0;
+  accent-color: var(--color-primary-strong);
+}
 .field input, .field select, .field textarea {
   width: 100%; padding: 0.8rem 1rem; background: var(--color-surface);
   border: var(--card-border-width) solid var(--color-border);

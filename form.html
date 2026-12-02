@@ -212,6 +212,8 @@
   <script src="assets/js/main.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="assets/js/nitaq-supabase.js"></script>
-  <script src="assets/js/courier-form.js"></script>
+  <!-- ?v=2 cache-bust: browsers that loaded the pre-fix courier-form.js
+       (before the returning: minimal fix) must fetch the new file. -->
+  <script src="assets/js/courier-form.js?v=2"></script>
 </body>
 </html>
