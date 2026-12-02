@@ -37,6 +37,7 @@
   var CITIES = ["riyadh", "jeddah", "makkah", "madinah", "dammam", "khorbar", "abha", "tabuk", "buraidah", "other"];
   var PLATFORMS = ["hungerstation", "jahez", "keeta", "ninja", "none"];
   var LICENCES = ["private", "light_transport", "motorcycle"];
+  var WORK_TYPE_LABELS = { sponsorship_transfer: "sponsorship", freelance: "freelance" };
   var STATUSES = ["new", "contacted", "accepted", "rejected"];
 
   function fmtDate(iso) {
@@ -187,6 +188,7 @@
       }
       grid.appendChild(fieldRow(t("courier.platforms"), platWrap));
       grid.appendChild(fieldRow(t("courier.experience"), label("courier.experience." + row.experience, row.experience || "—")));
+      grid.appendChild(fieldRow(t("courier.workType"), row.work_type ? label("courier.workType." + (WORK_TYPE_LABELS[row.work_type] || row.work_type), row.work_type) : "—"));
       if (row.notes) {
         var notesRow = fieldRow(t("courier.notes"), row.notes);
         notesRow.className = "sm:col-span-2";
@@ -328,6 +330,27 @@
       )
     );
 
+    var workWrap = el("fieldset", "field");
+    workWrap.appendChild(el("legend", "font-bold", t("courier.workType")));
+    var workRow = el("div", "mt-2 flex flex-wrap gap-5");
+    ["sponsorship_transfer", "freelance"].forEach(function (v) {
+      var lab = el("label", "flex items-center gap-2 font-bold");
+      var radio = el("input");
+      radio.type = "radio";
+      radio.name = "work_type";
+      radio.value = v;
+      radio.id = "edit-work-" + v;
+      radio.checked = row.work_type === v;
+      lab.appendChild(radio);
+      lab.appendChild(el("span", null, t("courier.workType." + (v === "sponsorship_transfer" ? "sponsorship" : "freelance"))));
+      workRow.appendChild(lab);
+    });
+    workWrap.appendChild(workRow);
+    var workErr = el("p", "field__error");
+    workErr.setAttribute("data-error-for", "edit-work-sponsorship_transfer");
+    workWrap.appendChild(workErr);
+    form.appendChild(workWrap);
+
     var notesWrap = el("div", "field");
     var notesLab = el("label", null, t("courier.notes"));
     notesLab.htmlFor = "edit-notes";
@@ -381,6 +404,7 @@
       var vehicle = form.querySelector("#edit-vehicle");
       var licenceFirst = form.querySelector("#edit-licence-private");
       var experience = form.querySelector("#edit-experience");
+      var workFirst = form.querySelector("#edit-work-sponsorship_transfer");
       valid = setError(name, name.value.trim() ? "" : t("courier.error.required")) && valid;
       var digits = phone.value.replace(/[\s-]/g, "");
       var phoneMessage = "";
@@ -400,6 +424,13 @@
             : t("courier.error.licences")
         ) && valid;
       valid = setError(experience, experience.value ? "" : t("courier.error.required")) && valid;
+      valid =
+        setError(
+          workFirst,
+          form.querySelector('input[name="work_type"]:checked')
+            ? ""
+            : t("courier.error.required")
+        ) && valid;
       if (!valid) {
         var firstInvalid = form.querySelector('[aria-invalid="true"]');
         if (firstInvalid) firstInvalid.focus();
@@ -409,6 +440,7 @@
       form.querySelectorAll('input[name="licences"]:checked').forEach(function (box) {
         licences.push(box.value);
       });
+      var workType = form.querySelector('input[name="work_type"]:checked');
       var platforms = [];
       form.querySelectorAll('input[name="platforms"]:checked').forEach(function (box) {
         if (box.value !== "none") platforms.push(box.value);
@@ -425,6 +457,7 @@
           licences: licences.join(","),
           platforms: platforms.join(","),
           experience: experience.value,
+          work_type: workType ? workType.value : "",
           notes: form.querySelector("#edit-notes").value.trim(),
           status: form.querySelector("#edit-status").value
         })

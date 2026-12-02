@@ -187,6 +187,21 @@
               <p class="field__error" data-error-for="courier-experience"></p>
             </div>
 
+            <fieldset class="field">
+              <legend class="font-bold" data-i18n="courier.workType">طريقة العمل معنا</legend>
+              <div class="mt-2 flex flex-wrap gap-5">
+                <label class="flex items-center gap-2 font-bold">
+                  <input id="courier-work-sponsorship" type="radio" name="work_type" value="sponsorship_transfer">
+                  <span data-i18n="courier.workType.sponsorship">نقل كفالة</span>
+                </label>
+                <label class="flex items-center gap-2 font-bold">
+                  <input type="radio" name="work_type" value="freelance">
+                  <span data-i18n="courier.workType.freelance">عمل حر</span>
+                </label>
+              </div>
+              <p class="field__error" data-error-for="courier-work-sponsorship"></p>
+            </fieldset>
+
             <div class="field">
               <label for="courier-notes" data-i18n="courier.notes">ملاحظات (اختياري)</label>
               <textarea id="courier-notes" name="notes" rows="3" data-i18n-placeholder="courier.notes.ph" placeholder="مثال: أعمل حاليًا على هنقرستيشن، وأفضّل العمل مساءً."></textarea>
@@ -217,8 +232,7 @@
   <script src="assets/js/main.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="assets/js/nitaq-supabase.js?v=2"></script>
-  <!-- ?v=3 cache-bust: the licence field is now multi-select and the
-       form uses a session-free client (see courier-form.js). -->
-  <script src="assets/js/courier-form.js?v=3"></script>
+  <!-- ?v=4 cache-bust: new "how will you work with us" field. -->
+  <script src="assets/js/courier-form.js?v=4"></script>
 </body>
 </html>

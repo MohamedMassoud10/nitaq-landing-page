@@ -45,6 +45,7 @@
     var vehicle = form.querySelector("#courier-vehicle");
     var licenceFirst = form.querySelector("#courier-licence-private");
     var experience = form.querySelector("#courier-experience");
+    var workFirst = form.querySelector("#courier-work-sponsorship");
 
     valid = setError(name, name.value.trim() ? "" : t("courier.error.required")) && valid;
     var digits = phone.value.replace(/[\s-]/g, "");
@@ -65,6 +66,13 @@
           : t("courier.error.licences")
       ) && valid;
     valid = setError(experience, experience.value ? "" : t("courier.error.required")) && valid;
+    valid =
+      setError(
+        workFirst,
+        form.querySelector('input[name="work_type"]:checked')
+          ? ""
+          : t("courier.error.required")
+      ) && valid;
 
     if (!valid) {
       var firstInvalid = form.querySelector('[aria-invalid="true"]');
@@ -90,6 +98,7 @@
     var licences = checkedValues("licences");
     var platforms = checkedValues("platforms").filter(function (v) { return v !== "none"; });
     var experienceValue = experience.value;
+    var workType = form.querySelector('input[name="work_type"]:checked');
     var notes = form.querySelector("#courier-notes").value.trim();
 
     submitBtn.disabled = true;
@@ -112,6 +121,7 @@
           licences: licences.join(","),
           platforms: platforms.join(","),
           experience: experienceValue,
+          work_type: workType ? workType.value : "",
           notes: notes
         },
         { returning: "minimal" }

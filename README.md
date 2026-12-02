@@ -64,7 +64,7 @@ linked from the landing page — it lives at quiet routes only:
 
 | Route | File | What it does |
 | --- | --- | --- |
-| `/form` | `form.html` | Courier pre-registration: name, Saudi mobile, city, vehicle (motorcycle/car), driving licences (private, light transport, motorcycle — choose more than one), platforms worked on, experience, notes. Validates client-side, then inserts into Supabase table `courier_applications`. The form uses a session-free Supabase client, so a staff session stored in the same browser never turns the public insert into an authenticated one (which has no INSERT policy). |
+| `/form` | `form.html` | Courier pre-registration: name, Saudi mobile, city, vehicle (motorcycle/car), driving licences (private, light transport, motorcycle — choose more than one), platforms worked on, experience, how they will work with us (sponsorship transfer or freelance), notes. Validates client-side, then inserts into Supabase table `courier_applications`. The form uses a session-free Supabase client, so a staff session stored in the same browser never turns the public insert into an authenticated one (which has no INSERT policy). |
 | `/login` | `login.html` | Staff sign-in (Mahmoud) via Supabase Auth. On success, redirects to `/submissions`. |
 | `/submissions` | `submissions.html` | Lists every application, newest first, with a count and sign-out. Redirects to `/login` when nobody is signed in. |
 
