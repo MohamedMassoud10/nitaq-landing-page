@@ -89,17 +89,26 @@
     submitBtn.disabled = true;
     submitBtn.textContent = t("courier.submitting");
 
+    // returning: "minimal" is REQUIRED, not an optimisation. The table's
+    // row-level security lets anyone INSERT but nobody anonymous SELECT,
+    // and the default (return the inserted row) makes the database read
+    // the row back — which RLS blocks, failing the whole insert with
+    // "new row violates row-level security policy". With "minimal" the
+    // insert alone runs and succeeds; the form never needs the row back.
     db.from(window.NitaqDb.table)
-      .insert({
-        full_name: name.value.trim(),
-        phone: digits,
-        city: city.value,
-        vehicle_type: vehicle.value,
-        has_licence: licence ? licence.value === "yes" : false,
-        platforms: platforms.join(","),
-        experience: experienceValue,
-        notes: notes
-      })
+      .insert(
+        {
+          full_name: name.value.trim(),
+          phone: digits,
+          city: city.value,
+          vehicle_type: vehicle.value,
+          has_licence: licence ? licence.value === "yes" : false,
+          platforms: platforms.join(","),
+          experience: experienceValue,
+          notes: notes
+        },
+        { returning: "minimal" }
+      )
       .then(function (result) {
         submitBtn.disabled = false;
         submitBtn.textContent = t("courier.submit");
