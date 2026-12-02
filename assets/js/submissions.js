@@ -36,6 +36,7 @@
 
   var CITIES = ["riyadh", "jeddah", "makkah", "madinah", "dammam", "khorbar", "abha", "tabuk", "buraidah", "other"];
   var PLATFORMS = ["hungerstation", "jahez", "keeta", "ninja", "none"];
+  var LICENCES = ["private", "light_transport", "motorcycle"];
   var STATUSES = ["new", "contacted", "accepted", "rejected"];
 
   function fmtDate(iso) {
@@ -161,7 +162,18 @@
       grid.appendChild(fieldRow(t("courier.phone"), phoneLink));
       grid.appendChild(fieldRow(t("courier.city"), label("courier.city." + row.city, row.city)));
       grid.appendChild(fieldRow(t("courier.vehicle"), label("courier.vehicle." + row.vehicle_type, row.vehicle_type)));
-      grid.appendChild(fieldRow(t("courier.licence"), label(row.has_licence ? "courier.licence.yes" : "courier.licence.no", "")));
+
+      var licences = (row.licences || "")
+        .split(",")
+        .filter(function (l) { return l; })
+        .map(function (l) { return label("courier.licence." + l, l); });
+      var licWrap = el("span", "flex flex-wrap gap-2");
+      if (licences.length) {
+        licences.forEach(function (l) { licWrap.appendChild(chip(l)); });
+      } else {
+        licWrap.textContent = "—";
+      }
+      grid.appendChild(fieldRow(t("courier.licence"), licWrap));
 
       var platforms = (row.platforms || "")
         .split(",")
@@ -266,22 +278,25 @@
 
     var licenceWrap = el("fieldset", "field");
     licenceWrap.appendChild(el("legend", "font-bold", t("courier.licence")));
-    var licenceRow = el("div", "mt-2 flex flex-wrap gap-5");
-    ["yes", "no"].forEach(function (v) {
+    var licenceHint = el("p", "mt-1 text-sm text-muted", t("courier.licence.hint"));
+    licenceWrap.appendChild(licenceHint);
+    var licenceRow = el("div", "mt-2 flex flex-wrap gap-x-5 gap-y-2");
+    var currentLicences = (row.licences || "").split(",").filter(function (l) { return l; });
+    LICENCES.forEach(function (l) {
       var lab = el("label", "flex items-center gap-2 font-bold");
-      var radio = el("input");
-      radio.type = "radio";
-      radio.name = "licence";
-      radio.value = v;
-      radio.id = "edit-licence-" + v;
-      radio.checked = row.has_licence ? v === "yes" : v === "no";
-      lab.appendChild(radio);
-      lab.appendChild(el("span", null, t("courier.licence." + v)));
+      var box = el("input");
+      box.type = "checkbox";
+      box.name = "licences";
+      box.value = l;
+      box.id = "edit-licence-" + l;
+      box.checked = currentLicences.indexOf(l) !== -1;
+      lab.appendChild(box);
+      lab.appendChild(el("span", null, t("courier.licence." + l)));
       licenceRow.appendChild(lab);
     });
     licenceWrap.appendChild(licenceRow);
     var licenceErr = el("p", "field__error");
-    licenceErr.setAttribute("data-error-for", "edit-licence-yes");
+    licenceErr.setAttribute("data-error-for", "edit-licence-private");
     licenceWrap.appendChild(licenceErr);
     form.appendChild(licenceWrap);
 
@@ -364,7 +379,7 @@
       var phone = form.querySelector("#edit-phone");
       var city = form.querySelector("#edit-city");
       var vehicle = form.querySelector("#edit-vehicle");
-      var licenceYes = form.querySelector("#edit-licence-yes");
+      var licenceFirst = form.querySelector("#edit-licence-private");
       var experience = form.querySelector("#edit-experience");
       valid = setError(name, name.value.trim() ? "" : t("courier.error.required")) && valid;
       var digits = phone.value.replace(/[\s-]/g, "");
@@ -379,10 +394,10 @@
       valid = setError(vehicle, vehicle.value ? "" : t("courier.error.required")) && valid;
       valid =
         setError(
-          licenceYes,
-          form.querySelector('input[name="licence"]:checked')
+          licenceFirst,
+          form.querySelector('input[name="licences"]:checked')
             ? ""
-            : t("courier.error.required")
+            : t("courier.error.licences")
         ) && valid;
       valid = setError(experience, experience.value ? "" : t("courier.error.required")) && valid;
       if (!valid) {
@@ -390,7 +405,10 @@
         if (firstInvalid) firstInvalid.focus();
         return;
       }
-      var licence = form.querySelector('input[name="licence"]:checked');
+      var licences = [];
+      form.querySelectorAll('input[name="licences"]:checked').forEach(function (box) {
+        licences.push(box.value);
+      });
       var platforms = [];
       form.querySelectorAll('input[name="platforms"]:checked').forEach(function (box) {
         if (box.value !== "none") platforms.push(box.value);
@@ -403,7 +421,8 @@
           phone: digits,
           city: city.value,
           vehicle_type: vehicle.value,
-          has_licence: licence ? licence.value === "yes" : false,
+          has_licence: licences.length > 0,
+          licences: licences.join(","),
           platforms: platforms.join(","),
           experience: experience.value,
           notes: form.querySelector("#edit-notes").value.trim(),

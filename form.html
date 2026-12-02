@@ -130,18 +130,23 @@
             </div>
 
             <fieldset class="field">
-              <legend class="font-bold" data-i18n="courier.licence">رخصة قيادة سارية</legend>
-              <div class="mt-2 flex flex-wrap gap-5">
+              <legend class="font-bold" data-i18n="courier.licence">رخصة القيادة</legend>
+              <p class="mt-1 text-sm text-muted" data-i18n="courier.licence.hint">يمكنك اختيار أكثر من واحدة</p>
+              <div class="mt-2 flex flex-wrap gap-x-5 gap-y-2">
                 <label class="flex items-center gap-2 font-bold">
-                  <input id="courier-licence-yes" type="radio" name="licence" value="yes">
-                  <span data-i18n="courier.licence.yes">نعم</span>
+                  <input id="courier-licence-private" type="checkbox" name="licences" value="private">
+                  <span data-i18n="courier.licence.private">رخصة خصوصي</span>
                 </label>
                 <label class="flex items-center gap-2 font-bold">
-                  <input id="courier-licence-no" type="radio" name="licence" value="no">
-                  <span data-i18n="courier.licence.no">لا</span>
+                  <input type="checkbox" name="licences" value="light_transport">
+                  <span data-i18n="courier.licence.light_transport">رخصة نقل خفيف</span>
+                </label>
+                <label class="flex items-center gap-2 font-bold">
+                  <input type="checkbox" name="licences" value="motorcycle">
+                  <span data-i18n="courier.licence.motorcycle">رخصة دراجة آلية</span>
                 </label>
               </div>
-              <p class="field__error" data-error-for="courier-licence-yes"></p>
+              <p class="field__error" data-error-for="courier-licence-private"></p>
             </fieldset>
 
             <fieldset class="field">
@@ -211,9 +216,9 @@
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="assets/js/nitaq-supabase.js"></script>
-  <!-- ?v=2 cache-bust: browsers that loaded the pre-fix courier-form.js
-       (before the returning: minimal fix) must fetch the new file. -->
-  <script src="assets/js/courier-form.js?v=2"></script>
+  <script src="assets/js/nitaq-supabase.js?v=2"></script>
+  <!-- ?v=3 cache-bust: the licence field is now multi-select and the
+       form uses a session-free client (see courier-form.js). -->
+  <script src="assets/js/courier-form.js?v=3"></script>
 </body>
 </html>

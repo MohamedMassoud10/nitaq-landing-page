@@ -31,8 +31,35 @@
     return window.__nitaqDb;
   }
 
+  /* Session-free client for the public form. The shared client above
+     picks up any signed-in session stored in this browser (Mahmoud's,
+     from /login) — and a signed-in insert has no INSERT policy, so the
+     form would fail with 403 for exactly the person testing it. The
+     public form must always submit as anonymous, so this client never
+     loads or keeps a session (own storage key, no persistence, no
+     token refresh, no session detection from the URL). */
+  function publicClient() {
+    if (!window.supabase) return null;
+    if (!window.__nitaqPublicDb) {
+      window.__nitaqPublicDb = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY,
+        {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false,
+            storageKey: "nitaq-public"
+          }
+        }
+      );
+    }
+    return window.__nitaqPublicDb;
+  }
+
   window.NitaqDb = {
     client: client,
+    publicClient: publicClient,
     table: "courier_applications",
     /* False while the placeholders are still in place (deploy step missed). */
     configured: function () {

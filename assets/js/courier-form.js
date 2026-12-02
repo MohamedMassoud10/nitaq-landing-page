@@ -43,7 +43,7 @@
     var phone = form.querySelector("#courier-phone");
     var city = form.querySelector("#courier-city");
     var vehicle = form.querySelector("#courier-vehicle");
-    var licenceYes = form.querySelector("#courier-licence-yes");
+    var licenceFirst = form.querySelector("#courier-licence-private");
     var experience = form.querySelector("#courier-experience");
 
     valid = setError(name, name.value.trim() ? "" : t("courier.error.required")) && valid;
@@ -59,10 +59,10 @@
     valid = setError(vehicle, vehicle.value ? "" : t("courier.error.required")) && valid;
     valid =
       setError(
-        licenceYes,
-        form.querySelector('input[name="licence"]:checked')
+        licenceFirst,
+        form.querySelector('input[name="licences"]:checked')
           ? ""
-          : t("courier.error.required")
+          : t("courier.error.licences")
       ) && valid;
     valid = setError(experience, experience.value ? "" : t("courier.error.required")) && valid;
 
@@ -72,7 +72,13 @@
       return;
     }
 
-    var db = window.NitaqDb && window.NitaqDb.client();
+    /* The public form uses the session-free client: a staff session
+       stored in this browser (Mahmoud's, from /login) must not turn
+       this public insert into an authenticated one, which has no
+       INSERT policy and fails with 403. */
+    var db = window.NitaqDb && window.NitaqDb.publicClient
+      ? window.NitaqDb.publicClient()
+      : window.NitaqDb && window.NitaqDb.client();
     if (!window.NitaqDb || !window.NitaqDb.configured() || !db) {
       if (sendError) {
         sendError.textContent = t("courier.error.send");
@@ -81,7 +87,7 @@
       return;
     }
 
-    var licence = form.querySelector('input[name="licence"]:checked');
+    var licences = checkedValues("licences");
     var platforms = checkedValues("platforms").filter(function (v) { return v !== "none"; });
     var experienceValue = experience.value;
     var notes = form.querySelector("#courier-notes").value.trim();
@@ -102,7 +108,8 @@
           phone: digits,
           city: city.value,
           vehicle_type: vehicle.value,
-          has_licence: licence ? licence.value === "yes" : false,
+          has_licence: licences.length > 0,
+          licences: licences.join(","),
           platforms: platforms.join(","),
           experience: experienceValue,
           notes: notes
