@@ -57,11 +57,61 @@ mistaken for brand errors:
 2. The logo is an inline SVG (rings + accent dot), never a raster image,
    so it re-colours with the theme.
 
+## Courier pre-registration, staff login, submissions
+
+Pre-launch, couriers register through a form that is deliberately NOT
+linked from the landing page — it lives at quiet routes only:
+
+| Route | File | What it does |
+| --- | --- | --- |
+| `/form` | `form.html` | Courier pre-registration: name, Saudi mobile, city, vehicle (motorcycle/car), valid licence, platforms worked on, experience, notes. Validates client-side, then inserts into Supabase table `courier_applications`. |
+| `/login` | `login.html` | Staff sign-in (Mahmoud) via Supabase Auth. On success, redirects to `/submissions`. |
+| `/submissions` | `submissions.html` | Lists every application, newest first, with a count and sign-out. Redirects to `/login` when nobody is signed in. |
+
+`vercel.json` sets `"cleanUrls": true` so those routes work without the
+`.html` extension.
+
+### Storage and security
+
+- Table `courier_applications` lives in the Nitaq Supabase project (the
+  same project as the dashboard). Row-level security: **anon may INSERT
+  only** (the public form needs no account); **SELECT is allowed only
+  for Mahmoud's signed-in account** (`auth.uid() = '<his user id>'`) —
+  anonymous visitors and other accounts get nothing.
+- The pages ship the project's public URL + **anon key** in
+  `assets/js/nitaq-supabase.js`. That key is safe to ship by design
+  (Supabase ships it in client bundles); RLS is what protects the
+  data. **Never put the service_role key in this site** — it bypasses
+  RLS and must never reach a browser.
+- The staff login is a real Supabase Auth account
+  (`mahmoud@nitaq.com`), NOT a password written into the page: a static
+  page's source is readable by anyone, so a hardcoded password would be
+  public. The account was created with the password Mohamed chose; it is
+  not recorded anywhere in this repo. A failed sign-in always shows the
+  same generic message.
+- Deploy-time step: `nitaq-supabase.js` ships with placeholders
+  (`__NITAQ_SUPABASE_URL__`, `__NITAQ_SUPABASE_ANON_KEY__`). Before
+  pushing, replace them with the values from the dashboard's
+  `apps/web/.env.local` (`NEXT_PUBLIC_SUPABASE_URL`,
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY`). The values must never be pasted in
+  chat — replace them with a script that reads `.env.local` directly.
+
+### Deploy
+
+The site deploys from GitHub: push to `master` of
+`MohamedMassoud10/nitaq-landing-page` and Vercel project `nitaq-sa`
+(`https://nitaq-sa.vercel.app`) deploys automatically. Keep the PC copy
+(`D:\work\Nitaq\landing page`) in sync with the repo.
+
 ## File structure
 
 ```
 nitaq-landing/
 ├── index.html                  # Semantic HTML5, all sections, data-i18n hooks
+├── form.html                   # Courier pre-registration (/form)
+├── login.html                  # Staff sign-in (/login)
+├── submissions.html            # Courier applications list (/submissions)
+├── vercel.json                 # cleanUrls so /form, /login, /submissions work
 ├── tailwind.config.js          # Tailwind config (colours → CSS variables)
 ├── README.md                   # This file
 └── assets/
@@ -70,7 +120,11 @@ nitaq-landing/
     │   └── main.css            # Base, components (.btn, .card, .chip…), RTL, focus
     ├── js/
     │   ├── i18n.js             # All Arabic + English copy (I18N dictionary)
-    │   └── main.js             # Language/theme, menu, reveal, counters, form
+    │   ├── main.js             # Language/theme, menu, reveal, counters, form
+    │   ├── nitaq-supabase.js  # Supabase client (URL + anon key, see above)
+    │   ├── courier-form.js     # /form validation + insert
+    │   ├── admin-login.js      # /login sign-in + redirect
+    │   └── submissions.js      # /submissions guard + list
     └── img/
         └── favicon.svg         # Orbit-mark favicon
 ```

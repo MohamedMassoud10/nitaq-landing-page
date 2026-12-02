@@ -50,9 +50,9 @@
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       el.setAttribute("placeholder", t(lang, el.getAttribute("data-i18n-placeholder")));
     });
-    document.title = t(lang, "meta.title");
+    document.title = t(lang, root.getAttribute("data-title-key") || "meta.title");
     var meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", t(lang, "meta.description"));
+    if (meta) meta.setAttribute("content", t(lang, root.getAttribute("data-description-key") || "meta.description"));
     /* The toggle always shows the *other* language, as in the demo. */
     var toggle = document.getElementById("lang-toggle");
     if (toggle) {
