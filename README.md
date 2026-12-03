@@ -3,8 +3,8 @@
 Production-quality launch page for **Nitaq**, a multi-tenant SaaS platform
 for delivery companies (couriers, vehicles, documents, payroll, performance).
 
-Arabic is the default language (full RTL); English is the second language
-(LTR), switchable from the navbar and persisted in `localStorage`.
+English is the default language (LTR); Arabic is the second language
+(full RTL), switchable from the navbar and persisted in `localStorage`.
 Three brand identities — **Orbit** (default), **Palm**, **Atlas** — are
 switchable from the navbar and also persisted.
 

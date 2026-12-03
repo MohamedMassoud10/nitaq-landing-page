@@ -1,15 +1,21 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="orbit" data-title-key="courier.meta.title" data-description-key="courier.subtitle">
+<html lang="en" dir="ltr" data-theme="orbit" data-title-key="courier.meta.title" data-description-key="courier.subtitle">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نطاق — سجّل كمندوب قبل الإطلاق</title>
-  <meta name="description" content="نطاق ينطلق قريبًا. اترك بياناتك وسيتواصل معك فريقنا عند بدء التشغيل في مدينتك.">
+  <title>Nitaq — Register as a courier before launch</title>
+  <meta name="description" content="Nitaq is launching soon. Leave your details and our team will contact you when we start operating in your city.">
   <meta name="theme-color" content="#0b2239">
-  <!-- Apply the persisted language / theme before first paint (same as index.html). -->
+  <!-- Apply the language (?lang=, then the saved choice, then English) /
+    theme before first paint (same as index.html). -->
   <script>
     try {
-      var _lang = localStorage.getItem("nitaq-lang") || "ar";
+      var _params = new URLSearchParams(window.location.search);
+      var _paramLang = _params.get("lang");
+      var _lang = (_paramLang === "ar" || _paramLang === "en")
+        ? _paramLang
+        : (localStorage.getItem("nitaq-lang") || "en");
+      if (_lang !== "ar" && _lang !== "en") _lang = "en";
       var _theme = localStorage.getItem("nitaq-theme") || "orbit";
       document.documentElement.lang = _lang;
       document.documentElement.dir = _lang === "ar" ? "rtl" : "ltr";
@@ -48,7 +54,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body class="font-sans">
-  <a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <!-- Slim header: logo, theme, language. No links to this form or to the login. -->
   <header class="site-header">
@@ -67,14 +73,14 @@
         </span>
       </a>
       <div class="flex items-center gap-2 sm:gap-3">
-        <div class="theme-switcher hidden sm:inline-flex" role="group" data-i18n-aria="nav.theme.label" aria-label="الهوية البصرية">
+        <div class="theme-switcher hidden sm:inline-flex" role="group" data-i18n-aria="nav.theme.label" aria-label="Brand identity">
           <button type="button" data-theme-btn="orbit" aria-pressed="true">Orbit</button>
           <button type="button" data-theme-btn="palm" aria-pressed="false">Palm</button>
           <button type="button" data-theme-btn="atlas" aria-pressed="false">Atlas</button>
         </div>
-        <button type="button" id="lang-toggle" class="btn btn-secondary !min-h-0 !py-2 !px-3 text-sm" aria-label="تغيير اللغة إلى الإنجليزية">
+        <button type="button" id="lang-toggle" class="btn btn-secondary !min-h-0 !py-2 !px-3 text-sm" aria-label="Switch language to Arabic">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>
-          <span data-lang-label>English</span>
+          <span data-lang-label>العربية</span>
         </button>
       </div>
     </nav>
@@ -83,149 +89,149 @@
   <main id="main" class="section">
     <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl">
-        <p class="eyebrow" data-i18n="courier.eyebrow">التسجيل المبكر للمناديب</p>
-        <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl" data-i18n="courier.title">سجّل كمندوب قبل الإطلاق</h1>
-        <p class="lead mt-3" data-i18n="courier.subtitle">نطاق ينطلق قريبًا. اترك بياناتك وسيتواصل معك فريقنا عند بدء التشغيل في مدينتك.</p>
+        <p class="eyebrow" data-i18n="courier.eyebrow">Early courier registration</p>
+        <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl" data-i18n="courier.title">Register as a courier before launch</h1>
+        <p class="lead mt-3" data-i18n="courier.subtitle">Nitaq is launching soon. Leave your details and our team will contact you when we start operating in your city.</p>
 
         <form id="courier-form" class="card mt-8 p-6 sm:p-8" novalidate>
           <div class="flex flex-col gap-5">
             <div class="field">
-              <label for="courier-name" data-i18n="courier.name">الاسم الكامل</label>
-              <input id="courier-name" name="full_name" type="text" autocomplete="name" required data-i18n-placeholder="courier.name.ph" placeholder="مثال: أحمد القحطاني">
+              <label for="courier-name" data-i18n="courier.name">Full name</label>
+              <input id="courier-name" name="full_name" type="text" autocomplete="name" required data-i18n-placeholder="e.g. Ahmed Al Qahtani" placeholder="مثال: أحمد القحطاني">
               <p class="field__error" data-error-for="courier-name"></p>
             </div>
 
             <div class="field">
-              <label for="courier-phone" data-i18n="courier.phone">رقم الجوال</label>
-              <input id="courier-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required data-i18n-placeholder="courier.phone.ph" placeholder="05xxxxxxxx">
+              <label for="courier-phone" data-i18n="courier.phone">Mobile number</label>
+              <input id="courier-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required data-i18n-placeholder="05xxxxxxxx" placeholder="05xxxxxxxx">
               <p class="field__error" data-error-for="courier-phone"></p>
             </div>
 
             <div class="field">
-              <label for="courier-city" data-i18n="courier.city">المدينة</label>
+              <label for="courier-city" data-i18n="courier.city">City</label>
               <select id="courier-city" name="city" required>
-                <option value="" data-i18n="courier.city.choose">اختر المدينة</option>
-                <option value="riyadh" data-i18n="courier.city.riyadh">الرياض</option>
-                <option value="jeddah" data-i18n="courier.city.jeddah">جدة</option>
-                <option value="makkah" data-i18n="courier.city.makkah">مكة المكرمة</option>
-                <option value="madinah" data-i18n="courier.city.madinah">المدينة المنورة</option>
-                <option value="dammam" data-i18n="courier.city.dammam">الدمام</option>
-                <option value="khobar" data-i18n="courier.city.khobar">الخبر</option>
-                <option value="abha" data-i18n="courier.city.abha">أبها</option>
-                <option value="tabuk" data-i18n="courier.city.tabuk">تبوك</option>
-                <option value="buraidah" data-i18n="courier.city.buraidah">بريدة</option>
-                <option value="other" data-i18n="courier.city.other">مدينة أخرى</option>
+                <option value="" data-i18n="courier.city.choose">Choose a city</option>
+                <option value="riyadh" data-i18n="courier.city.riyadh">Riyadh</option>
+                <option value="jeddah" data-i18n="courier.city.jeddah">Jeddah</option>
+                <option value="makkah" data-i18n="courier.city.makkah">Makkah</option>
+                <option value="madinah" data-i18n="courier.city.madinah">Madinah</option>
+                <option value="dammam" data-i18n="courier.city.dammam">Dammam</option>
+                <option value="khobar" data-i18n="courier.city.khobar">Khobar</option>
+                <option value="abha" data-i18n="courier.city.abha">Abha</option>
+                <option value="tabuk" data-i18n="courier.city.tabuk">Tabuk</option>
+                <option value="buraidah" data-i18n="courier.city.buraidah">Buraidah</option>
+                <option value="other" data-i18n="courier.city.other">Another city</option>
               </select>
               <p class="field__error" data-error-for="courier-city"></p>
             </div>
 
             <div class="field">
-              <label for="courier-vehicle" data-i18n="courier.vehicle">نوع المركبة</label>
+              <label for="courier-vehicle" data-i18n="courier.vehicle">Vehicle type</label>
               <select id="courier-vehicle" name="vehicle_type" required>
-                <option value="" data-i18n="courier.vehicle.choose">اختر نوع المركبة</option>
-                <option value="motorcycle" data-i18n="courier.vehicle.motorcycle">دراجة نارية</option>
-                <option value="car" data-i18n="courier.vehicle.car">سيارة</option>
+                <option value="" data-i18n="courier.vehicle.choose">Choose a vehicle type</option>
+                <option value="motorcycle" data-i18n="courier.vehicle.motorcycle">Motorcycle</option>
+                <option value="car" data-i18n="courier.vehicle.car">Car</option>
               </select>
               <p class="field__error" data-error-for="courier-vehicle"></p>
             </div>
 
             <fieldset class="field">
-              <legend class="font-bold" data-i18n="courier.licence">رخصة القيادة</legend>
-              <p class="mt-1 text-sm text-muted" data-i18n="courier.licence.hint">يمكنك اختيار أكثر من واحدة</p>
+              <legend class="font-bold" data-i18n="courier.licence">Driving licence</legend>
+              <p class="mt-1 text-sm text-muted" data-i18n="courier.licence.hint">You can choose more than one</p>
               <div class="mt-2 flex flex-wrap gap-x-5 gap-y-2">
                 <label class="flex items-center gap-2 font-bold">
                   <input id="courier-licence-private" type="checkbox" name="licences" value="private">
-                  <span data-i18n="courier.licence.private">رخصة خصوصي</span>
+                  <span data-i18n="courier.licence.private">Private licence</span>
                 </label>
                 <label class="flex items-center gap-2 font-bold">
                   <input type="checkbox" name="licences" value="light_transport">
-                  <span data-i18n="courier.licence.light_transport">رخصة نقل خفيف</span>
+                  <span data-i18n="courier.licence.light_transport">Light transport licence</span>
                 </label>
                 <label class="flex items-center gap-2 font-bold">
                   <input type="checkbox" name="licences" value="motorcycle">
-                  <span data-i18n="courier.licence.motorcycle">رخصة دراجة آلية</span>
+                  <span data-i18n="courier.licence.motorcycle">Motorcycle licence</span>
                 </label>
               </div>
               <p class="field__error" data-error-for="courier-licence-private"></p>
             </fieldset>
 
             <fieldset class="field">
-              <legend class="font-bold" data-i18n="courier.platforms">المنصات التي عملت عليها</legend>
+              <legend class="font-bold" data-i18n="courier.platforms">Platforms you have worked on</legend>
               <div class="mt-2 flex flex-wrap gap-x-5 gap-y-2">
                 <label class="flex items-center gap-2 font-bold">
                   <input type="checkbox" name="platforms" value="hungerstation">
-                  <span data-i18n="courier.platform.hungerstation">هنقرستيشن</span>
+                  <span data-i18n="courier.platform.hungerstation">HungerStation</span>
                 </label>
                 <label class="flex items-center gap-2 font-bold">
                   <input type="checkbox" name="platforms" value="jahez">
-                  <span data-i18n="courier.platform.jahez">جاهز</span>
+                  <span data-i18n="courier.platform.jahez">Jahez</span>
                 </label>
                 <label class="flex items-center gap-2 font-bold">
                   <input type="checkbox" name="platforms" value="keeta">
-                  <span data-i18n="courier.platform.keeta">كيتا</span>
+                  <span data-i18n="courier.platform.keeta">Keeta</span>
                 </label>
                 <label class="flex items-center gap-2 font-bold">
                   <input type="checkbox" name="platforms" value="ninja">
-                  <span data-i18n="courier.platform.ninja">نينجا</span>
+                  <span data-i18n="courier.platform.ninja">Ninja</span>
                 </label>
                 <label class="flex items-center gap-2 font-bold">
                   <input type="checkbox" name="platforms" value="none">
-                  <span data-i18n="courier.platform.none">لم أعمل على منصة بعد</span>
+                  <span data-i18n="courier.platform.none">No platform experience yet</span>
                 </label>
               </div>
             </fieldset>
 
             <div class="field">
-              <label for="courier-experience" data-i18n="courier.experience">الخبرة في التوصيل</label>
+              <label for="courier-experience" data-i18n="courier.experience">Delivery experience</label>
               <select id="courier-experience" name="experience" required>
-                <option value="" data-i18n="courier.experience.choose">اختر مستوى الخبرة</option>
-                <option value="none" data-i18n="courier.experience.none">لا خبرة بعد</option>
-                <option value="lt1" data-i18n="courier.experience.lt1">أقل من سنة</option>
-                <option value="1to3" data-i18n="courier.experience.1to3">من سنة إلى 3 سنوات</option>
-                <option value="gt3" data-i18n="courier.experience.gt3">أكثر من 3 سنوات</option>
+                <option value="" data-i18n="courier.experience.choose">Choose your experience</option>
+                <option value="none" data-i18n="courier.experience.none">No experience yet</option>
+                <option value="lt1" data-i18n="courier.experience.lt1">Less than 1 year</option>
+                <option value="1to3" data-i18n="courier.experience.1to3">1 to 3 years</option>
+                <option value="gt3" data-i18n="courier.experience.gt3">More than 3 years</option>
               </select>
               <p class="field__error" data-error-for="courier-experience"></p>
             </div>
 
             <fieldset class="field">
-              <legend class="font-bold" data-i18n="courier.workType">طريقة العمل معنا</legend>
+              <legend class="font-bold" data-i18n="courier.workType">How will you work with us</legend>
               <div class="mt-2 flex flex-wrap gap-5">
                 <label class="flex items-center gap-2 font-bold">
                   <input id="courier-work-sponsorship" type="radio" name="work_type" value="sponsorship_transfer">
-                  <span data-i18n="courier.workType.sponsorship">نقل كفالة</span>
+                  <span data-i18n="courier.workType.sponsorship">Sponsorship transfer</span>
                 </label>
                 <label class="flex items-center gap-2 font-bold">
                   <input type="radio" name="work_type" value="freelance">
-                  <span data-i18n="courier.workType.freelance">عمل حر</span>
+                  <span data-i18n="courier.workType.freelance">Freelance</span>
                 </label>
               </div>
               <p class="field__error" data-error-for="courier-work-sponsorship"></p>
             </fieldset>
 
             <div class="field">
-              <label for="courier-notes" data-i18n="courier.notes">ملاحظات (اختياري)</label>
-              <textarea id="courier-notes" name="notes" rows="3" data-i18n-placeholder="courier.notes.ph" placeholder="مثال: أعمل حاليًا على هنقرستيشن، وأفضّل العمل مساءً."></textarea>
+              <label for="courier-notes" data-i18n="courier.notes">Notes (optional)</label>
+              <textarea id="courier-notes" name="notes" rows="3" data-i18n-placeholder="e.g. Currently working on HungerStation, prefer evening shifts." placeholder="مثال: أعمل حاليًا على هنقرستيشن، وأفضّل العمل مساءً."></textarea>
             </div>
 
             <p id="courier-send-error" class="field__error hidden" role="alert"></p>
 
             <div>
-              <button type="submit" class="btn btn-primary w-full" data-i18n="courier.submit">أرسل التسجيل</button>
-              <p class="mt-3 text-center text-sm text-muted" data-i18n="courier.privacy">بياناتك تُستخدم فقط للتواصل بشأن التسجيل قبل الإطلاق.</p>
+              <button type="submit" class="btn btn-primary w-full" data-i18n="courier.submit">Send registration</button>
+              <p class="mt-3 text-center text-sm text-muted" data-i18n="courier.privacy">Your details are used only to contact you about pre-launch registration.</p>
             </div>
           </div>
         </form>
 
         <div id="courier-success" class="card hidden p-6 text-center sm:p-8" role="status">
-          <h2 class="text-2xl font-extrabold" data-i18n="courier.success.title">وصل تسجيلك، شكرًا لك.</h2>
-          <p class="lead mt-3" data-i18n="courier.success.text">سنتواصل معك عند بدء التشغيل في مدينتك.</p>
+          <h2 class="text-2xl font-extrabold" data-i18n="courier.success.title">Registration received — thank you.</h2>
+          <p class="lead mt-3" data-i18n="courier.success.text">We will contact you when we start operating in your city.</p>
         </div>
       </div>
     </div>
   </main>
 
   <footer class="border-t border-border py-6">
-    <p class="text-center text-sm text-muted" data-i18n="footer.rights">© 2026 نطاق. جميع الحقوق محفوظة.</p>
+    <p class="text-center text-sm text-muted" data-i18n="footer.rights">© 2026 Nitaq. All rights reserved.</p>
   </footer>
 
   <script src="assets/js/i18n.js"></script>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nitaq — translations (Arabic default, English second)
+   Nitaq — translations (English default, Arabic second)
    --------------------------------------------------------------------------
    Every user-facing string on the page lives here, keyed the same in both
    languages. index.html marks each element with data-i18n="key"

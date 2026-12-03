@@ -1,6 +1,6 @@
 /* ==========================================================================
    Nitaq — main script
-   Language switching (ar default, en second), theme switching
+   Language switching (en default, ar second), theme switching
    (orbit default, palm, atlas), mobile menu, reveal-on-scroll,
    stat counters and the demo-request form.
    Nothing here is product data: all copy comes from assets/js/i18n.js.
@@ -34,8 +34,18 @@
   }
 
   /* --- Language ---------------------------------------------------------- */
+  /* ?lang= wins over the saved choice, so a link can force a language.
+     An invalid value falls back to the default (English). */
+  function urlLang() {
+    try {
+      var value = new URLSearchParams(window.location.search).get("lang");
+      return SUPPORTED_LANGS.indexOf(value) === -1 ? null : value;
+    } catch (e) {
+      return null; /* URL API unavailable: ignore the parameter */
+    }
+  }
   function applyLanguage(lang) {
-    if (SUPPORTED_LANGS.indexOf(lang) === -1) lang = "ar";
+    if (SUPPORTED_LANGS.indexOf(lang) === -1) lang = "en";
     root.lang = lang;
     /* Arabic is RTL, English is LTR. Logical CSS properties and Tailwind's
        logical utilities mirror the layout automatically. */
@@ -199,7 +209,8 @@
     });
   }
 
-  /* --- Apply the persisted (or default) language and theme --------------- */
-  applyLanguage(stored(LANG_KEY, "ar"));
+  /* --- Apply the language (?lang=, then the saved choice, then English)
+     and theme ------------------------------------------------------------ */
+  applyLanguage(urlLang() || stored(LANG_KEY, "en"));
   applyTheme(stored(THEME_KEY, "orbit"));
 })();
