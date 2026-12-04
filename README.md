@@ -5,14 +5,12 @@ for delivery companies (couriers, vehicles, documents, payroll, performance).
 
 English is the default language (LTR); Arabic is the second language
 (full RTL), switchable from the navbar and persisted in `localStorage`.
-Three brand identities — **Orbit** (default), **Palm**, **Atlas** — are
-switchable from the navbar and also persisted.
+There is exactly one brand theme — **Signal Blue** (see below); the
+three old themes (Orbit, Palm, Atlas) were removed on 2026-12-04.
 
 ## Source of truth
 
-- `Nitaq-identity-concept-1-orbit.pdf` — Orbit
-- `Nitaq-identity-concept-3-palm.pdf` — Palm
-- `Nitaq-identity-concept-5-atlas.pdf` — Atlas
+- Signal Blue brand board (2026-12-04) — the only brand reference now
 - `Nitaq-demo-v1.pdf` — product / feature document (23 scanned screens)
 
 All copy, features, numbers and prices come from those PDFs:
@@ -32,30 +30,43 @@ quote before launch. The finance figures in the demo do not reconcile
 (e.g. its November profit), so no finance figure beyond the published
 prices is used on this page.
 
-## Brand themes — what each PDF prescribes
+## Brand theme — Signal Blue
 
-| | Orbit | Palm | Atlas |
-| --- | --- | --- | --- |
-| Background | Mist `#EAF2F6` | Warm Sand `#F7F2E9` | Paper `#F7F8FC` |
-| Dark | Deep Navy `#0B2239` | Palm Green `#0E5B43` | Ink `#111111` |
-| Primary | Teal `#12B5A5` | Palm Green `#0E5B43` | Cobalt `#2D4BFF` |
-| Accent | Amber `#F5A623` (alerts only) | Saudi Gold `#C9A227` (restraint) | Hot Pink `#FF3D8B` |
-| Arabic font | IBM Plex Sans Arabic | Almarai | Readex Pro |
-| Latin font | Inter | DM Sans | JetBrains Mono |
-| Radius | Pill buttons, soft cards | Pill buttons, soft cards, more space | Sharp corners (0) |
-| Motif | Concentric orbit rings | Palm fronds | Cobalt grid + pink frame |
-| Principle | Calm by default, precision first | Heritage, modern; gold with restraint | Grid everything; data before decoration |
+| | Signal Blue |
+| --- | --- |
+| Background | Cloud `#F4F8FD` |
+| Dark | Deep Ink `#08203F` |
+| Primary | Signal Blue `#1263DC` |
+| Accent | Sky Pulse `#3FA2FF` (highlights only) |
+| Muted text | Slate `#55677F` |
+| Arabic font | Noto Kufi Arabic |
+| Latin font | Noto Sans |
+| Radius | Pill buttons, soft cards |
+| Motif | Concentric orbit arcs with centre dot |
+| Principle | Calm by default, precision first |
 
-Two deliberate accessibility adjustments, documented here so they are not
-mistaken for brand errors:
+Usage balance is 55% background / 25% primary-dark / 12% primary /
+8% accent. All colours, radii and fonts live as `var(--color-*)` /
+`var(--radius-*)` / `var(--font-*)` tokens in `assets/css/themes.css`;
+no component hard-codes a brand colour.
 
-1. White text on the raw brand teal (`#12B5A5`) and gold (`#C9A227`)
-   fails WCAG contrast, so buttons/text use a darker derivative of the
-   same hue (`--color-primary-strong`: Orbit `#0B7A6E`; Palm gold buttons
-   use espresso text). The brand colours themselves are unchanged for
-   accents, rings and large shapes.
-2. The logo is an inline SVG (rings + accent dot), never a raster image,
-   so it re-colours with the theme.
+Two deliberate adjustments, documented here so they are not mistaken
+for brand errors:
+
+1. White text on the raw brand blue is fine (5.5:1), but buttons use a
+   darker derivative of the same hue (`--color-primary-strong`
+   `#0E50B8`) for extra margin. Sky Pulse (`#3FA2FF`) is too light for
+   body text on light backgrounds, so accent text there uses Signal Blue
+   (`--color-accent-strong`).
+2. The logo is the supplied brand lockup: `assets/img/logo-blue.jpg`
+   (blue on white, used on light surfaces with `mix-blend-mode:
+   multiply` so it blends into Cloud as well as white) and
+   `assets/img/logo-white.jpg` (white on Deep Ink, used on dark
+   surfaces). The white file's baked background was recolored from
+   `#071425` to Deep Ink `#08203F` so it sits seamlessly on dark
+   sections — the artwork itself is untouched. The favicon
+   (`assets/img/favicon.svg`) is a small SVG of the orbit mark only
+   (concentric arcs + centre dot) on a Signal Blue gradient tile.
 
 ## Courier pre-registration, staff login, submissions
 
@@ -116,25 +127,26 @@ nitaq-landing/
 ├── README.md                   # This file
 └── assets/
     ├── css/
-    │   ├── themes.css          # The three themes: CSS custom properties only
+    │   ├── themes.css          # The Signal Blue theme: CSS custom properties only
     │   └── main.css            # Base, components (.btn, .card, .chip…), RTL, focus
     ├── js/
     │   ├── i18n.js             # All Arabic + English copy (I18N dictionary)
-    │   ├── main.js             # Language/theme, menu, reveal, counters, form
+    │   ├── main.js             # Language, menu, reveal, counters, form
     │   ├── nitaq-supabase.js  # Supabase client (URL + anon key, see above)
     │   ├── courier-form.js     # /form validation + insert
     │   ├── admin-login.js      # /login sign-in + redirect
     │   └── submissions.js      # /submissions guard + list
     └── img/
-        └── favicon.svg         # Orbit-mark favicon
+        ├── logo-blue.jpg       # Brand lockup, blue on white (light surfaces)
+        ├── logo-white.jpg      # Brand lockup, white on Deep Ink (dark surfaces)
+        └── favicon.svg         # Orbit-mark favicon (SVG arcs on a blue tile)
 ```
 
 ### How switching works
 
-- **Theme:** `<html data-theme="orbit|palm|atlas">`. Every colour, radius
+- **Theme:** there is exactly one theme. Every colour, radius
   and font on the page is a `var(--color-*)` / `var(--radius-*)` /
-  `var(--font-*)` token defined in `themes.css`. To add a fourth theme,
-  add one `[data-theme="…"]` block there — no component changes needed.
+  `var(--font-*)` token defined in `themes.css`.
 - **Language:** `main.js` swaps every `[data-i18n]`, `[data-i18n-aria]`
   and `[data-i18n-placeholder]` string from `i18n.js`, then sets
   `lang` and `dir` on `<html>`. Layout uses logical properties
@@ -144,7 +156,7 @@ nitaq-landing/
   a `data-i18n="key"` attribute in `index.html`.
 - **Reusable components** live in `main.css`: `.btn` (+ `.btn-primary`,
   `.btn-secondary`, `.btn-ghost`, `.btn-dark`), `.card`, `.stat-card`,
-  `.chip`, `.field`, `.eyebrow`, `.theme-switcher`. Sections reuse them
+  `.chip`, `.field`, `.eyebrow`, `.logo-img`. Sections reuse them
   instead of duplicating markup.
 
 ## Run it

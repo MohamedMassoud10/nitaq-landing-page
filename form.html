@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="orbit" data-title-key="courier.meta.title" data-description-key="courier.subtitle">
+<html lang="en" dir="ltr" data-title-key="courier.meta.title" data-description-key="courier.subtitle">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nitaq — Register as a courier before launch</title>
   <meta name="description" content="Nitaq is launching soon. Leave your details and our team will contact you when we start operating in your city.">
-  <meta name="theme-color" content="#0b2239">
-  <!-- Apply the language (?lang=, then the saved choice, then English) /
-    theme before first paint (same as index.html). -->
+  <meta name="theme-color" content="#08203f">
+  <!-- Apply the language (?lang=, then the saved choice, then English)
+    before first paint (same as index.html). -->
   <script>
     try {
       var _params = new URLSearchParams(window.location.search);
@@ -16,15 +16,13 @@
         ? _paramLang
         : (localStorage.getItem("nitaq-lang") || "en");
       if (_lang !== "ar" && _lang !== "en") _lang = "en";
-      var _theme = localStorage.getItem("nitaq-theme") || "orbit";
       document.documentElement.lang = _lang;
       document.documentElement.dir = _lang === "ar" ? "rtl" : "ltr";
-      document.documentElement.setAttribute("data-theme", _theme);
     } catch (e) { /* storage unavailable: defaults in <html> apply */ }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Almarai:wght@400;700;800&family=DM+Sans:wght@400;500;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -56,28 +54,13 @@
 <body class="font-sans">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-  <!-- Slim header: logo, theme, language. No links to this form or to the login. -->
+  <!-- Slim header: logo, language. No links to this form or to the login. -->
   <header class="site-header">
     <nav class="mx-auto flex max-w-container items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8" aria-label="Main">
       <a href="/" class="flex items-center gap-3" aria-label="Nitaq — نطاق">
-        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="3.5"/>
-          <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="3.5"/>
-          <circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="3.5"/>
-          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
-          <circle cx="40" cy="10" r="3.5" fill="var(--color-accent)"/>
-        </svg>
-        <span class="flex flex-col leading-none">
-          <span class="logo-word" lang="en">Nitaq</span>
-          <span class="text-sm font-bold text-muted">نطاق</span>
-        </span>
+        <img class="logo-img logo-img--blue" src="assets/img/logo-blue.jpg" alt="" width="100" height="40">
       </a>
       <div class="flex items-center gap-2 sm:gap-3">
-        <div class="theme-switcher hidden sm:inline-flex" role="group" data-i18n-aria="nav.theme.label" aria-label="Brand identity">
-          <button type="button" data-theme-btn="orbit" aria-pressed="true">Orbit</button>
-          <button type="button" data-theme-btn="palm" aria-pressed="false">Palm</button>
-          <button type="button" data-theme-btn="atlas" aria-pressed="false">Atlas</button>
-        </div>
         <button type="button" id="lang-toggle" class="btn btn-secondary !min-h-0 !py-2 !px-3 text-sm" aria-label="Switch language to Arabic">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>
           <span data-lang-label>العربية</span>

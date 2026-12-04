@@ -1,159 +1,62 @@
 /* ==========================================================================
-   Nitaq — Brand themes
+   Nitaq — Brand theme (Signal Blue)
    --------------------------------------------------------------------------
-   Source of truth: the three brand-identity PDFs in D:\work\Nitaq.
-     Orbit — Concept 01: Mist #EAF2F6 / Deep Navy #0B2239 /
-             Teal #12B5A5 / Amber #F5A623
-     Palm  — Concept 03: Warm Sand #F7F2E9 / Palm Green #0E5B43 /
-             Saudi Gold #C9A227 / Espresso #3B2F24
-     Atlas — Concept 05: Paper #F7F8FC / Cobalt #2D4BFF /
-             Ink #111111 / Hot Pink #FF3D8B
-   Usage balance in every PDF is 55% background / 25% primary-dark /
-   12% primary / 8% accent. Amber / gold / pink are accents only —
-   Orbit's rule is explicit: "Amber means action", never decoration.
-   Palm's rule is the same for gold: "Gold with restraint".
+   Source of truth: the Signal Blue brand board (2026-12-04).
+     Deep Ink   #08203F  — dark surfaces, text
+     Signal Blue #1263DC — primary
+     Sky Pulse  #3FA2FF  — accent, highlights
+     Cloud      #F4F8FD  — page background
+     Slate      #55677F  — muted text
+   Usage balance: 55% background / 25% primary-dark / 12% primary /
+   8% accent. Sky Pulse is the accent: used sparingly, never as body text
+   on light backgrounds (it is too light to read there — accent text on
+   light surfaces uses Signal Blue instead, via --color-accent-strong).
 
-   Switching a theme only changes these custom properties. No component
-   below (and no Tailwind class in index.html) hard-codes a brand colour:
-   everything reads var(--color-*) so the whole page re-skins cleanly.
-   The active theme lives on <html data-theme="orbit|palm|atlas"> and is
-   persisted in localStorage (see assets/js/main.js).
+   There is exactly ONE theme. Switching a theme only ever changed these
+   custom properties; no component below (and no Tailwind class in the
+   pages) hard-codes a brand colour: everything reads var(--color-*)
+   so the whole page is skinned from here.
 
-   Accessibility note: the brand primaries are kept verbatim for
-   accents, rings and large shapes. Where white text sits on a primary
-   colour, the button / text uses --color-primary-strong — a darker
-   derivative of the same hue — because the raw brand teal (#12B5A5)
-   and gold (#C9A227) do not reach 4.5:1 with white text. The hue and
-   the brand colour itself are unchanged everywhere else.
+   Accessibility note: white text on Signal Blue (#1263DC) is 5.5:1, so
+   the primary itself is readable; buttons use --color-primary-strong,
+   a darker derivative of the same hue, for extra margin.
+   Typography: Noto Sans (Latin display & UI) / Noto Kufi Arabic (Arabic).
    ========================================================================== */
 
-/* --- Shared tokens (same in every theme) -------------------------------- */
 :root {
   --color-white: #ffffff;
   --color-success: #0e7a5f;
   --color-danger: #c2272f;
-  --color-focus: #2563eb; /* focus ring is overridden per theme below */
-  --shadow-sm: 0 1px 2px rgb(11 34 57 / 0.06), 0 1px 3px rgb(11 34 57 / 0.08);
-  --shadow-md: 0 8px 24px rgb(11 34 57 / 0.08), 0 2px 6px rgb(11 34 57 / 0.06);
-  --shadow-lg: 0 24px 48px rgb(11 34 57 / 0.14), 0 4px 12px rgb(11 34 57 / 0.08);
+  --color-focus: #1263dc;
+  --shadow-sm: 0 1px 2px rgb(8 32 63 / 0.06), 0 1px 3px rgb(8 32 63 / 0.08);
+  --shadow-md: 0 8px 24px rgb(8 32 63 / 0.08), 0 2px 6px rgb(8 32 63 / 0.06);
+  --shadow-lg: 0 24px 48px rgb(8 32 63 / 0.14), 0 4px 12px rgb(8 32 63 / 0.08);
   --container: 76rem; /* 1216px, the max content width */
-}
 
-/* --- Orbit (default) ------------------------------------------------------
-   IBM Plex Sans Arabic (Arabic) / Inter (Latin).
-   H1 40px / H2 28px / body 16px in the PDF; the fluid sizes in main.css
-   scale from those values. Buttons are pills, cards are soft-rounded. */
-[data-theme="orbit"] {
-  --color-bg: #eaf2f6; /* Mist — 55% */
-  --color-bg-soft: #f4f8fa;
+  --color-bg: #f4f8fd; /* Cloud — 55% */
+  --color-bg-soft: #e9f1fb;
   --color-surface: #ffffff;
-  --color-ink: #0b2239; /* Deep Navy — 25% */
-  --color-ink-soft: #16324e;
-  --color-muted: #52677c;
-  --color-primary: #12b5a5; /* Teal — 12% */
-  --color-primary-strong: #0b7a6e; /* darker teal, for white text */
-  --color-primary-soft: #dff5f2; /* teal tint for chips / hovers */
-  --color-accent: #f5a623; /* Amber — 8%, alerts / action only */
-  --color-accent-strong: #b97a08; /* amber text on light backgrounds */
-  --color-accent-soft: #fdf1d7;
-  --color-border: #d3dde5;
+  --color-ink: #08203f; /* Deep Ink — 25% */
+  --color-ink-soft: #123252;
+  --color-muted: #55677f; /* Slate */
+  --color-primary: #1263dc; /* Signal Blue — 12% */
+  --color-primary-strong: #0e50b8; /* darker signal blue, for white text */
+  --color-primary-soft: #e3eefc; /* signal-blue tint for chips / hovers */
+  --color-accent: #3fa2ff; /* Sky Pulse — 8%, highlights only */
+  --color-accent-strong: #1263dc; /* accent text on light backgrounds */
+  --color-accent-soft: #e8f3ff;
+  --color-border: #d5e0ec;
   --color-on-dark: #ffffff;
-  --color-on-dark-muted: #b9c9d6;
-  --color-hero-bg: #0b2239;
+  --color-on-dark-muted: #b9c9dc;
+  --color-hero-bg: #08203f;
   --color-hero-ink: #ffffff;
-  --color-focus: #12b5a5;
   --radius-sm: 0.625rem;
   --radius-md: 1rem;
   --radius-lg: 1.25rem;
   --radius-btn: 999px;
-  --font-ar: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
-  --font-latin: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-mono: "Inter", system-ui, sans-serif;
+  --font-ar: "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-latin: "Noto Sans", "Noto Kufi Arabic", system-ui, sans-serif;
+  --font-mono: "Noto Sans", system-ui, sans-serif;
   --section-gap: 5.5rem;
   --card-border-width: 1px;
-}
-
-/* --- Palm -----------------------------------------------------------------
-   Almarai (Arabic) / DM Sans (Latin).
-   Same soft radius as Orbit, but with more breathing room ("Space to
-   breathe") and a warm sand page. Gold is the primary button in the PDF;
-   it is paired with espresso text here so it stays readable. */
-[data-theme="palm"] {
-  --color-bg: #f7f2e9; /* Warm Sand — 55% */
-  --color-bg-soft: #fbf8f1;
-  --color-surface: #fffdf8;
-  --color-ink: #3b2f24; /* Espresso — text */
-  --color-ink-soft: #2c231a;
-  --color-muted: #6f6255;
-  --color-primary: #0e5b43; /* Palm Green — 25% */
-  --color-primary-strong: #0e5b43; /* white on palm green is 7.5:1 */
-  --color-primary-soft: #e2efe8;
-  --color-accent: #c9a227; /* Saudi Gold — 12%, with restraint */
-  --color-accent-strong: #7d6410;
-  --color-accent-soft: #f6ecd2;
-  --color-border: #e3d9c6;
-  --color-on-dark: #ffffff;
-  --color-on-dark-muted: #d8e6dd;
-  --color-hero-bg: #0e5b43;
-  --color-hero-ink: #ffffff;
-  --color-focus: #c9a227;
-  --radius-sm: 0.625rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.5rem;
-  --radius-btn: 999px;
-  --font-ar: "Almarai", "Segoe UI", system-ui, sans-serif;
-  --font-latin: "DM Sans", "Almarai", system-ui, sans-serif;
-  --font-mono: "DM Sans", system-ui, sans-serif;
-  --section-gap: 7rem; /* Palm breathes more */
-  --card-border-width: 1px;
-}
-
-/* --- Atlas ----------------------------------------------------------------
-   Readex Pro (Arabic) / JetBrains Mono (Latin).
-   "Grid everything. Data before decoration. Sharp corners."
-   Radius is 0 everywhere, borders are 2px, labels and numbers are mono
-   and uppercase. Pink is the accent; cobalt is the primary. */
-[data-theme="atlas"] {
-  --color-bg: #f7f8fc; /* Paper — 55% */
-  --color-bg-soft: #eef1f8;
-  --color-surface: #ffffff;
-  --color-ink: #111111; /* Ink */
-  --color-ink-soft: #111111;
-  --color-muted: #555a66;
-  --color-primary: #2d4bff; /* Cobalt — 22% */
-  --color-primary-strong: #2d4bff; /* white on cobalt is 5.6:1 */
-  --color-primary-soft: #e3e8ff;
-  --color-accent: #ff3d8b; /* Hot Pink — 8% */
-  --color-accent-strong: #c40e5c;
-  --color-accent-soft: #ffe3ef;
-  --color-border: #d6dbe8;
-  --color-on-dark: #ffffff;
-  --color-on-dark-muted: #c3cbf5;
-  --color-hero-bg: #111111;
-  --color-hero-ink: #ffffff;
-  --color-focus: #2d4bff;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-btn: 0;
-  --font-ar: "Readex Pro", "Segoe UI", system-ui, sans-serif;
-  --font-latin: "JetBrains Mono", "Readex Pro", ui-monospace, monospace;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --section-gap: 5rem;
-  --card-border-width: 2px;
-}
-
-/* --- Hero motifs: one per theme, shown only when its theme is active --- */
-.hero-motif { display: none; }
-[data-theme="orbit"] .hero-motif--orbit,
-[data-theme="palm"] .hero-motif--palm,
-[data-theme="atlas"] .hero-motif--atlas { display: block; }
-
-/* Atlas hero gets a cobalt grid behind the content; the other themes
-   use their SVG motif only, so the hero stays calm by default. */
-[data-theme="atlas"] .hero {
-  background-image:
-    linear-gradient(rgb(45 75 255 / 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(45 75 255 / 0.14) 1px, transparent 1px);
-  background-size: 2.5rem 2.5rem;
 }

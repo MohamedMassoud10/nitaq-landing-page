@@ -1,21 +1,18 @@
 /* ==========================================================================
    Nitaq — main script
-   Language switching (en default, ar second), theme switching
-   (orbit default, palm, atlas), mobile menu, reveal-on-scroll,
-   stat counters and the demo-request form.
+   Language switching (en default, ar second), mobile menu,
+   reveal-on-scroll, stat counters and the demo-request form.
    Nothing here is product data: all copy comes from assets/js/i18n.js.
-   Choices persist in localStorage ("nitaq-lang", "nitaq-theme") and are
-   applied before first paint via the inline script in index.html, so the
-   page never flashes the wrong language or theme on reload.
+   The language choice persists in localStorage ("nitaq-lang") and is
+   applied before first paint via the inline script in index.html, so
+   the page never flashes the wrong language on reload.
    ========================================================================== */
 (function () {
   "use strict";
 
   var root = document.documentElement;
   var LANG_KEY = "nitaq-lang";
-  var THEME_KEY = "nitaq-theme";
   var SUPPORTED_LANGS = ["ar", "en"];
-  var SUPPORTED_THEMES = ["orbit", "palm", "atlas"];
 
   /* --- Helpers ----------------------------------------------------------- */
   function stored(key, fallback) {
@@ -73,17 +70,6 @@
     store(LANG_KEY, lang);
   }
 
-  /* --- Theme ------------------------------------------------------------- */
-  function applyTheme(theme) {
-    if (SUPPORTED_THEMES.indexOf(theme) === -1) theme = "orbit";
-    root.setAttribute("data-theme", theme);
-    document.querySelectorAll("[data-theme-btn]").forEach(function (btn) {
-      var active = btn.getAttribute("data-theme-btn") === theme;
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-    store(THEME_KEY, theme);
-  }
-
   /* --- Mobile menu ------------------------------------------------------- */
   var menuBtn = document.getElementById("menu-toggle");
   var mobileMenu = document.getElementById("mobile-menu");
@@ -104,18 +90,13 @@
     });
   }
 
-  /* --- Wire the switchers ------------------------------------------------- */
+  /* --- Wire the language switcher ---------------------------------------- */
   var langToggle = document.getElementById("lang-toggle");
   if (langToggle) {
     langToggle.addEventListener("click", function () {
       applyLanguage(root.lang === "ar" ? "en" : "ar");
     });
   }
-  document.querySelectorAll("[data-theme-btn]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      applyTheme(btn.getAttribute("data-theme-btn"));
-    });
-  });
 
   /* --- Reveal on scroll --------------------------------------------------- */
   var revealEls = document.querySelectorAll(".reveal");
@@ -209,8 +190,6 @@
     });
   }
 
-  /* --- Apply the language (?lang=, then the saved choice, then English)
-     and theme ------------------------------------------------------------ */
+  /* --- Apply the language (?lang=, then the saved choice, then English) - */
   applyLanguage(urlLang() || stored(LANG_KEY, "en"));
-  applyTheme(stored(THEME_KEY, "orbit"));
 })();

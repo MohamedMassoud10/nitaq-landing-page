@@ -1,8 +1,8 @@
 /* ==========================================================================
    Nitaq — main stylesheet
    Plain CSS on top of Tailwind utilities. All colours, radii and fonts
-   come from the active theme in themes.css — nothing here hard-codes a
-   brand colour, so switching [data-theme] re-skins the whole page.
+   come from the theme in themes.css — nothing here hard-codes a
+   brand colour.
    Layout uses logical properties (margin-inline, padding-inline,
    inset-inline) and Tailwind's logical utilities (ms-*, me-*, ps-*, pe-*,
    text-start, text-end) so RTL and LTR mirror automatically.
@@ -46,8 +46,8 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
 .lead { font-size: 1.125rem; line-height: 1.8; color: var(--color-muted); }
 @media (min-width: 768px) { .lead { font-size: 1.25rem; } }
 
-/* Eyebrow labels: mono + uppercase in Atlas, letterspaced caps elsewhere.
-   In the PDFs these read e.g. "LAST SYNC 2 MIN AGO" / "آخر تحديث". */
+/* Eyebrow labels: letterspaced caps.
+   In the brand board these read e.g. "LAST SYNC 2 MIN AGO" / "آخر تحديث". */
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -62,8 +62,7 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 
 /* --- Reusable components ------------------------------------------------- */
-/* Buttons follow the PDFs: pill in Orbit/Palm, sharp rectangle in Atlas;
-   primary = brand primary, secondary = outline, dark = ink. */
+/* Buttons: pills; primary = brand primary, secondary = outline, dark = ink. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -84,9 +83,6 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
 .btn:active { transform: translateY(0); }
 .btn-primary { background: var(--color-primary-strong); color: #fff; box-shadow: var(--shadow-sm); }
 .btn-primary:hover { background: var(--color-ink); }
-/* Palm: the PDF's primary button is gold — gold with espresso text. */
-[data-theme="palm"] .btn-primary { background: var(--color-accent); color: var(--color-ink); }
-[data-theme="palm"] .btn-primary:hover { background: var(--color-primary); color: #fff; }
 .btn-secondary {
   background: var(--color-surface);
   color: var(--color-ink);
@@ -127,13 +123,12 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
   background: var(--color-surface);
   font-size: 0.875rem; font-weight: 700; white-space: nowrap;
 }
-[data-theme="atlas"] .chip { border-radius: 0; }
 .chip__dot { width: 0.6rem; height: 0.6rem; border-radius: 999px; background: currentColor; flex: none; }
 .chip--active { color: var(--color-primary-strong); }
 .chip--idle { color: var(--color-accent-strong); }
 .chip--maintenance { color: var(--color-ink); }
 
-/* Section spacing comes from the theme (Palm breathes more). */
+/* Section spacing comes from the theme. */
 .section { padding-block: var(--section-gap); }
 .section--dark { background: var(--color-hero-bg); color: var(--color-hero-ink); }
 .section--dark .lead { color: var(--color-on-dark-muted); }
@@ -153,30 +148,13 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
 }
 .nav-link:hover, .nav-link:focus-visible { color: var(--color-ink); border-bottom-color: var(--color-primary); }
 
-/* Logo: concentric rings, exactly as in the PDFs (clear space = one ring
-   diameter, min size 24px). The mark is an inline SVG so it re-colours
-   with the theme; the wordmark is text, never an image. */
-.logo-mark { width: 2.5rem; height: 2.5rem; flex: none; color: var(--color-primary); }
-.logo-mark--on-dark { color: var(--color-primary); }
-.logo-word { font-weight: 800; font-size: 1.375rem; line-height: 1; }
-
-/* Theme switcher: a segmented control, one button per identity. */
-.theme-switcher {
-  display: inline-flex; padding: 0.2rem; gap: 0.15rem;
-  background: var(--color-surface); border: 1px solid var(--color-border);
-  border-radius: var(--radius-btn);
-}
-[data-theme="atlas"] .theme-switcher { border-radius: 0; }
-.theme-switcher button {
-  padding: 0.4rem 0.7rem; border-radius: var(--radius-btn);
-  font-size: 0.8125rem; font-weight: 700; color: var(--color-muted);
-  cursor: pointer; border: 1px solid transparent; background: transparent;
-}
-[data-theme="atlas"] .theme-switcher button { border-radius: 0; }
-.theme-switcher button[aria-pressed="true"] {
-  background: var(--color-ink); color: var(--color-surface);
-}
-.theme-switcher button:hover { color: var(--color-ink); }
+/* Logo: the supplied brand lockup (نطاق wordmark + orbit mark).
+   The blue JPEG has a white background, so it blends into light
+   surfaces with multiply; the white JPEG's background was recolored
+   to Deep Ink, so it sits seamlessly on dark surfaces. Both are used
+   at a fixed height and keep their 2.5:1 aspect ratio. */
+.logo-img { height: 2.5rem; width: auto; flex: none; }
+.logo-img--blue { mix-blend-mode: multiply; }
 
 /* --- Hero ----------------------------------------------------------------- */
 .hero { background: var(--color-hero-bg); color: var(--color-hero-ink); overflow: hidden; position: relative; }
@@ -187,7 +165,6 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
   background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.18);
   color: var(--color-accent); font-weight: 700; font-size: 0.875rem;
 }
-[data-theme="atlas"] .hero-badge { border-radius: 0; }
 
 /* Directional icons flip in RTL so arrows always point "forward". */
 .flip-rtl { transition: transform 0.2s ease; }
@@ -199,7 +176,6 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
   border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
   border: 1px solid var(--color-border); overflow: hidden;
 }
-[data-theme="atlas"] .mockup { border-width: 2px; }
 .mockup__bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; background: var(--color-bg-soft); border-bottom: 1px solid var(--color-border); }
 .mockup__dot { width: 0.7rem; height: 0.7rem; border-radius: 999px; }
 .mockup__dot:nth-child(1) { background: var(--color-accent); }
@@ -212,7 +188,6 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
   background: var(--color-primary-soft); color: var(--color-primary-strong);
   font-weight: 800; font-size: 0.875rem;
 }
-[data-theme="atlas"] .avatar { border-radius: 0; }
 
 /* --- Forms ---------------------------------------------------------------- */
 /* scroll-margin: when a field is focused (e.g. after a validation error)

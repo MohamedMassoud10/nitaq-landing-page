@@ -6,7 +6,7 @@
    <script>tailwind.config = …</script> in <head>.
 
    Colours are NOT hard-coded here: they point at the CSS custom
-   properties in assets/css/themes.css, so switching [data-theme] on
+   properties in assets/css/themes.css, so the single theme skins
    <html> re-skins every Tailwind class that uses them.
 
    For a production build, compile Tailwind locally instead of the CDN:
