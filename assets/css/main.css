@@ -257,7 +257,9 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
 .site-footer a:hover { color: var(--color-hero-ink); text-decoration: underline; }
 
 /* --- Reveal on scroll (respects reduced motion via the media query above) - */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+/* --reveal-delay staggers cards inside a grid so they cascade in
+   (0s / .06s / .12s …) instead of all appearing at once. */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; transition-delay: var(--reveal-delay, 0s); }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 
@@ -269,3 +271,210 @@ h1, h2, h3, h4 { font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
   border-radius: var(--radius-sm); font-weight: 700; transition: top 0.15s ease;
 }
 .skip-link:focus { top: 1rem; }
+
+/* --- Motion: logo, hero, motif, chart -------------------------------------
+   One-shot entrance animations use keyframes with a `from` state only and
+   `backwards` fill: the element's natural style IS the final state, so
+   content is fully visible if the animation never runs (no JS, old
+   browser, or reduced motion). Stagger delays come from --hero-delay,
+   --arc-delay and --chart-delay custom properties set in the markup.
+   Only transform and opacity are animated — except the SVG stroke
+   draw-ins (motif arcs + mockup chart line), which animate
+   stroke-dasharray on a handful of tiny SVG shapes: no layout, and a
+   paint area of a few hundred pixels. Nothing here animates layout,
+   filters, or large areas, and no library was added.
+   Infinite animations (motif spin / float / dot pulse, hero badge dot)
+   are slow and small; the reduced-motion block below switches them off
+   entirely — the global 0.01ms duration at the top of this file would
+   otherwise make an infinite animation cycle at full speed.
+   `will-change` is used only on the continuously animating motif SVG,
+   which is exactly the case it exists for; one-shot entrances do not
+   need it. */
+@keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } }
+.hero-anim {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: var(--hero-delay, 0s);
+}
+
+/* Header / footer logo: a quiet fade-and-rise on load, and a barely-there
+   scale on hover/focus of the link. The JPEG lockup never spins or
+   pulses continuously — it is navigation, not decoration. */
+@keyframes logo-in { from { opacity: 0; transform: translateY(-5px); } }
+.site-header .logo-img, .site-footer .logo-img {
+  animation: logo-in 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+.site-header .logo-img { transition: transform 0.3s ease; }
+.site-header a:hover .logo-img, .site-header a:focus-visible .logo-img { transform: scale(1.03); }
+
+/* Hero badge dot: a slow "live" breathing pulse. */
+@keyframes badge-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.hero-badge__dot { display: inline-block; animation: badge-pulse 2.4s ease-in-out 1s infinite; }
+
+/* Hero motif (the brand orbit mark): the three arcs draw themselves in,
+   then the rings turn very slowly while the whole motif drifts up and
+   down, and the centre dot pulses. The arcs use pathLength="100", so
+   --arc is the visible share of the circle (outer 79.2%, middle 75.5%,
+   inner 63.7% — the same arcs the static markup drew). The base
+   stroke-dasharray IS the final arc, so without animation the motif
+   simply shows fully drawn. */
+.motif { animation: motif-float 7s ease-in-out 1.6s infinite alternate; will-change: transform; }
+@keyframes motif-float { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+.motif__rings { transform-box: fill-box; transform-origin: center; animation: motif-spin 70s linear 1.6s infinite; }
+@keyframes motif-spin { to { transform: rotate(360deg); } }
+.motif__arc {
+  stroke-dasharray: var(--arc) 100;
+  animation: motif-draw 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: var(--arc-delay, 0.2s);
+}
+@keyframes motif-draw { from { stroke-dasharray: 0 100; } }
+.motif__dot {
+  transform-box: fill-box; transform-origin: center;
+  animation: motif-dot-in 0.5s ease-out 1s backwards, motif-pulse 3.2s ease-in-out 1.6s infinite;
+}
+@keyframes motif-dot-in { from { opacity: 0; transform: scale(0); } }
+@keyframes motif-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.18); opacity: 0.85; } }
+
+/* Mockup chart: the line draws itself left to right once the mockup has
+   risen in, then the two end dots fade in. Same from-only pattern: the
+   base dasharray is the fully drawn line. */
+.chart-line { stroke-dasharray: 100 100; animation: chart-draw 1.3s cubic-bezier(0.4, 0, 0.2, 1) 1.15s backwards; }
+@keyframes chart-draw { from { stroke-dasharray: 0 100; } }
+.chart-dot { animation: chart-dot-in 0.4s ease-out backwards; animation-delay: var(--chart-delay, 1.3s); }
+@keyframes chart-dot-in { from { opacity: 0; } }
+
+/* --- Ecosystem diagram ----------------------------------------------------
+   The hub-and-spoke animation from the video, rebuilt in code: the brand
+   orbit mark is the hub, seven Nitaq modules are the nodes, thin curved
+   spokes join them, and a fine web links everything at the end.
+
+   How it plays (driven by the .is-playing class main.js toggles with an
+   IntersectionObserver — scrolling away removes the class and resets
+   everything, so scrolling back replays it):
+     1. hub arcs draw in (stroke-dashoffset, staggered 0 / .12 / .24s),
+        centre dot pops in at .7s, then the rings turn very slowly and
+        the dot pulses — the same treatment as the hero motif.
+     2. spokes draw out one by one, clockwise from the top (.55s + .16s
+        each), each node popping in (fade + chip scale) as its spoke
+        arrives (spoke delay + .4s).
+     3. the web fades in at 2.2s.
+   Everything is transform / opacity except the SVG stroke draw-ins
+   (thin lines, tiny paint area). The delays live in the *playing*
+   rules, so removing .is-playing resets instantly with no delay.
+   The base state IS the hidden state, and the final state is held by
+   the transitions themselves — no keyframe fill modes to fight, and
+   replay works by toggling one class.
+
+   RTL: the connector SVG holds no text, so it mirrors with a scaleX
+   flip; the HTML node chips mirror with a logical left flip
+   (left: calc(100% - var(--x))). Node positions (--x/--y) are shares
+   of the diagram box, and the SVG uses the same shares on its
+   800x560 viewBox, so spokes always meet their chips at any size.
+   Colours are theme tokens only: the hub and spokes use the primary
+   (Signal Blue on light, Sky Pulse on dark), the web is the same hue
+   at low opacity, chips are the page surface, labels are the dark
+   section's ink — so the diagram reads in light and night mode. */
+.eco { margin-top: 1rem; }
+/* The eyebrow on a dark section needs the accent (Sky Pulse), not the
+   primary-bright token — that token is a dark blue in light mode and
+   would vanish on Deep Ink. */
+.eco .eyebrow, #ecosystem .eyebrow { color: var(--color-accent); }
+.eco-diagram {
+  position: relative;
+  max-width: 46rem;
+  margin: 3rem auto 0;
+  aspect-ratio: 10 / 7;
+}
+.eco-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+[dir="rtl"] .eco-svg { transform: scaleX(-1); }
+
+/* Node chips: white (light) / card-blue (night) discs with a primary
+   ring and a primary-bright icon, label underneath in the dark
+   section's ink. Positioned by their centre via --x/--y. */
+.eco-node {
+  position: absolute; left: var(--x); top: var(--y); z-index: 2;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+[dir="rtl"] .eco-node { left: calc(100% - var(--x)); }
+.eco-node__chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 4rem; height: 4rem; border-radius: 999px; flex: none;
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary-bright);
+  box-shadow: var(--shadow-md);
+  transform: scale(0.5);
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.eco-node__label {
+  font-weight: 700; font-size: 0.875rem; line-height: 1.4;
+  color: var(--color-hero-ink); text-align: center; max-width: 6.5rem;
+}
+
+/* Hub arcs: hidden by dashoffset (== the arc length, so the dash sits
+   entirely before the path start), drawn by transitioning it to 0.
+   The dot scales/fades in the same way. */
+.eco-hub__arc {
+  stroke-dasharray: var(--arc) 100;
+  stroke-dashoffset: var(--arc);
+  transition: stroke-dashoffset 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.eco-hub__dot {
+  opacity: 0; transform: scale(0.2);
+  transform-box: fill-box; transform-origin: center;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+/* Spokes: pathLength 100, dasharray 100, offset 100 = hidden, 0 = drawn. */
+.eco-spoke {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* The web is a plain opacity fade — it is already fully drawn, it
+   just appears last. */
+.eco-web { opacity: 0; transition: opacity 0.9s ease; }
+
+/* Playing state: every delay lives here, so the reset (class removed)
+   is instant. After the entrance, the hub keeps its slow spin and the
+   dot keeps pulsing, exactly like the hero motif. */
+.eco-diagram.is-playing .eco-hub__arc { stroke-dashoffset: 0; transition-delay: var(--d, 0s); }
+.eco-diagram.is-playing .eco-hub__dot { opacity: 1; transform: scale(1); transition-delay: var(--d, 0s); animation: eco-dot-pulse 3.2s ease-in-out 1.4s infinite; }
+.eco-diagram.is-playing .eco-hub__rings { animation: eco-hub-spin 70s linear 1.6s infinite; }
+.eco-diagram.is-playing .eco-spoke { stroke-dashoffset: 0; transition-delay: var(--d, 0s); }
+.eco-diagram.is-playing .eco-web { opacity: 0.22; transition-delay: 2.2s; }
+.eco-diagram.is-playing .eco-node { opacity: 1; transition-delay: var(--d, 0s); }
+.eco-diagram.is-playing .eco-node__chip { transform: scale(1); transition-delay: var(--d, 0s); }
+
+.eco-hub__rings { transform-box: fill-box; transform-origin: center; }
+@keyframes eco-hub-spin { to { transform: rotate(360deg); } }
+@keyframes eco-dot-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.18); opacity: 0.85; } }
+
+/* Small phones: smaller chips and labels so the seven nodes and their
+   labels still fit the 10/7 box without overflowing the viewport. */
+@media (max-width: 639px) {
+  .eco-node__chip { width: 3rem; height: 3rem; }
+  .eco-node__chip svg { width: 20px; height: 20px; }
+  .eco-node__label { font-size: 0.75rem; max-width: 5.5rem; }
+  .eco-diagram { margin-top: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim, .motif, .motif__rings, .motif__arc, .motif__dot,
+  .chart-line, .chart-dot, .hero-badge__dot,
+  .site-header .logo-img, .site-footer .logo-img { animation: none !important; }
+  .reveal { transition-delay: 0s !important; }
+  /* Ecosystem: no entrance at all — the complete final diagram shows
+     at once. The global 0.01ms transition-duration above would still
+     leave the staggered transition-delays in place (the web would sit
+     hidden for 2.2s), so the transitions are removed outright here. */
+  .eco-hub__arc, .eco-spoke, .eco-web, .eco-node, .eco-node__chip,
+  .eco-hub__dot { transition: none !important; }
+  .eco-hub__arc { stroke-dashoffset: 0 !important; }
+  .eco-spoke { stroke-dashoffset: 0 !important; }
+  .eco-hub__dot { opacity: 1 !important; transform: scale(1) !important; animation: none !important; }
+  .eco-hub__rings { animation: none !important; }
+  .eco-web { opacity: 0.22 !important; }
+  .eco-node { opacity: 1 !important; }
+  .eco-node__chip { transform: scale(1) !important; }
+}

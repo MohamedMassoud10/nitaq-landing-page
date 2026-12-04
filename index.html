@@ -132,27 +132,27 @@
       <div class="relative mx-auto max-w-container px-4 sm:px-6 lg:px-8">
         <div class="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <p class="hero-badge"><span aria-hidden="true">●</span><span data-i18n="hero.badge">For delivery companies in Saudi Arabia</span></p>
-            <h1 id="hero-title" class="mt-6 text-4xl font-extrabold leading-[1.2] sm:text-5xl lg:text-[2.75rem] xl:text-6xl" data-i18n="hero.title">Every courier. Every route. One screen.</h1>
-            <p class="lead mt-6" data-i18n="hero.subtitle">Run your delivery company from one place: couriers, vehicles, documents, payroll and performance — no scattered spreadsheets, no end-of-month surprises.</p>
-            <div class="mt-8 flex flex-wrap items-center gap-3">
+            <p class="hero-badge hero-anim"><span class="hero-badge__dot" aria-hidden="true">●</span><span data-i18n="hero.badge">For delivery companies in Saudi Arabia</span></p>
+            <h1 id="hero-title" class="hero-anim mt-6 text-4xl font-extrabold leading-[1.2] sm:text-5xl lg:text-[2.75rem] xl:text-6xl" style="--hero-delay:.08s" data-i18n="hero.title">Every courier. Every route. One screen.</h1>
+            <p class="lead hero-anim mt-6" style="--hero-delay:.16s" data-i18n="hero.subtitle">Run your delivery company from one place: couriers, vehicles, documents, payroll and performance — no scattered spreadsheets, no end-of-month surprises.</p>
+            <div class="hero-anim mt-8 flex flex-wrap items-center gap-3" style="--hero-delay:.24s">
               <a href="#demo" class="btn btn-primary"><span data-i18n="hero.cta.primary">Request a demo</span><svg class="flip-rtl" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <a href="#features" class="btn btn-ghost" data-i18n="hero.cta.secondary">Explore features</a>
             </div>
-            <p class="mt-4 text-sm font-semibold text-white/70" data-i18n="hero.note">Set up in a day · No credit card to try it</p>
+            <p class="hero-anim mt-4 text-sm font-semibold text-white/70" style="--hero-delay:.32s" data-i18n="hero.note">Set up in a day · No credit card to try it</p>
           </div>
 
           <!-- Dashboard mockup: built in HTML/CSS (no screenshot), using
                the demo's own figures. The brand orbit motif sits behind it. -->
-          <div class="relative">
+          <div class="relative hero-anim" style="--hero-delay:.4s">
             <!-- Signal Blue motif: the brand orbit mark, behind the mockup -->
-            <svg class="absolute -top-10 -end-6 w-72 opacity-30 sm:w-96" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-              <g stroke="#3fa2ff" stroke-width="10" stroke-linecap="round">
-                <circle cx="200" cy="200" r="185" stroke-dasharray="920 242" transform="rotate(-96 200 200)"/>
-                <circle cx="200" cy="200" r="135" stroke-dasharray="640 208" transform="rotate(-70 200 200)"/>
-                <circle cx="200" cy="200" r="85" stroke-dasharray="340 194" transform="rotate(-45 200 200)"/>
+            <svg class="motif absolute -top-10 -end-6 w-72 opacity-30 sm:w-96" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+              <g class="motif__rings" stroke="#3fa2ff" stroke-width="10" stroke-linecap="round">
+                <circle class="motif__arc" style="--arc:79.2;--arc-delay:.2s" pathLength="100" cx="200" cy="200" r="185" stroke-dasharray="920 242" transform="rotate(-96 200 200)"/>
+                <circle class="motif__arc" style="--arc:75.5;--arc-delay:.35s" pathLength="100" cx="200" cy="200" r="135" stroke-dasharray="640 208" transform="rotate(-70 200 200)"/>
+                <circle class="motif__arc" style="--arc:63.7;--arc-delay:.5s" pathLength="100" cx="200" cy="200" r="85" stroke-dasharray="340 194" transform="rotate(-45 200 200)"/>
               </g>
-              <circle cx="200" cy="200" r="22" fill="#3fa2ff"/>
+              <circle class="motif__dot" cx="200" cy="200" r="22" fill="#3fa2ff"/>
             </svg>
 
             <div class="mockup relative">
@@ -176,9 +176,9 @@
                 <figure class="mt-5">
                   <figcaption class="text-sm font-bold" data-i18n="hero.mockup.chart">Orders over the last 14 days</figcaption>
                   <svg class="mt-3 w-full" viewBox="0 0 400 120" role="img" aria-label="Rising line chart of orders over the last 14 days" preserveAspectRatio="none">
-                    <polyline points="0,95 40,85 80,90 120,70 160,78 200,55 240,62 280,40 320,48 360,22 400,12" fill="none" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round"/>
-                    <circle cx="400" cy="12" r="6" fill="var(--color-accent)"/>
-                    <circle cx="0" cy="95" r="6" fill="var(--color-accent)"/>
+                    <polyline class="chart-line" pathLength="100" points="0,95 40,85 80,90 120,70 160,78 200,55 240,62 280,40 320,48 360,22 400,12" fill="none" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round"/>
+                    <circle class="chart-dot" style="--chart-delay:1.25s" cx="400" cy="12" r="6" fill="var(--color-accent)"/>
+                    <circle class="chart-dot" style="--chart-delay:2.35s" cx="0" cy="95" r="6" fill="var(--color-accent)"/>
                   </svg>
                 </figure>
                 <ul class="mt-2">
@@ -206,6 +206,100 @@
       </div>
     </section>
 
+    <!-- ============================ Ecosystem ============================ -->
+    <!-- The video's hub-and-spoke animation, rebuilt in code in Signal
+         Blue: the brand orbit mark is the hub, and the nodes are
+         Nitaq's real modules. The diagram plays when it scrolls into
+         view (see the .eco- styles in main.css and the observer in
+         main.js) and replays when you scroll away and back. -->
+    <section class="section section--dark" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <p class="eyebrow" data-i18n="eco.eyebrow">The ecosystem</p>
+          <h2 id="ecosystem-title" class="mt-3 text-3xl font-extrabold sm:text-4xl" data-i18n="eco.title">One platform. Everything connected.</h2>
+          <p class="lead mt-4" data-i18n="eco.subtitle">Couriers, fleet, payroll, reports and profitability — every module feeds the same live picture.</p>
+        </div>
+
+        <div class="eco reveal" role="group" data-i18n-aria="eco.diagram.label" aria-label="Diagram of the Nitaq platform modules connected around one central hub.">
+          <div class="eco-diagram">
+            <!-- Connectors: the fine web first (under everything), then
+                 the spokes, then the hub on top. The SVG holds no text,
+                 so it can mirror in RTL with a scaleX flip (see
+                 main.css); the node chips are HTML and mirror with
+                 logical positioning instead. -->
+            <svg class="eco-svg" viewBox="0 0 800 560" aria-hidden="true" focusable="false">
+              <g class="eco-web" fill="none" stroke="var(--color-primary)" stroke-width="1">
+                <path d="M400 67 Q531 79 636 146"/>
+                <path d="M636 146 Q695 244 696 328"/>
+                <path d="M696 328 Q638 406 533 448"/>
+                <path d="M533 448 Q400 478 267 448"/>
+                <path d="M267 448 Q162 406 104 328"/>
+                <path d="M104 328 Q105 244 164 146"/>
+                <path d="M164 146 Q269 79 400 67"/>
+                <path d="M636 146 Q380 420 267 448"/>
+                <path d="M696 328 Q420 140 164 146"/>
+                <path d="M400 67 Q560 300 533 448"/>
+              </g>
+              <g class="eco-spokes" fill="none" stroke="var(--color-primary-bright)" stroke-width="1.5">
+                <path class="eco-spoke" pathLength="100" style="--d:.55s" d="M400 202 Q420 146 400 91"/>
+                <path class="eco-spoke" pathLength="100" style="--d:.71s" d="M461 231 Q552 212 617 161"/>
+                <path class="eco-spoke" pathLength="100" style="--d:.87s" d="M476 298 Q570 330 673 323"/>
+                <path class="eco-spoke" pathLength="100" style="--d:1.03s" d="M434 350 Q460 397 522 426"/>
+                <path class="eco-spoke" pathLength="100" style="--d:1.19s" d="M366 350 Q304 379 278 426"/>
+                <path class="eco-spoke" pathLength="100" style="--d:1.35s" d="M324 298 Q221 291 127 323"/>
+                <path class="eco-spoke" pathLength="100" style="--d:1.51s" d="M339 231 Q274 180 183 161"/>
+              </g>
+              <!-- Hub: the hero motif's own orbit arcs, scaled down and
+                   centred at (400, 280). Same geometry as the hero
+                   motif (pathLength 100, --arc = visible share). -->
+              <g transform="translate(400 280) scale(0.42) translate(-200 -200)">
+                  <g class="eco-hub__rings" stroke="var(--color-primary)" stroke-width="10" stroke-linecap="round" fill="none">
+                    <circle class="eco-hub__arc" style="--arc:79.2;--d:0s" pathLength="100" cx="200" cy="200" r="185" transform="rotate(-96 200 200)"/>
+                    <circle class="eco-hub__arc" style="--arc:75.5;--d:.12s" pathLength="100" cx="200" cy="200" r="135" transform="rotate(-70 200 200)"/>
+                    <circle class="eco-hub__arc" style="--arc:63.7;--d:.24s" pathLength="100" cx="200" cy="200" r="85" transform="rotate(-45 200 200)"/>
+                  </g>
+                  <circle class="eco-hub__dot" style="--d:.7s" cx="200" cy="200" r="22" fill="var(--color-primary)"/>
+              </g>
+            </svg>
+
+            <!-- Nodes, clockwise from the top. --x/--y are the node's
+                 centre as a share of the diagram box (the SVG uses the
+                 same shares on its 800x560 viewBox, so lines and chips
+                 always meet). --d is the node's entrance delay: each
+                 node pops in as its spoke arrives. -->
+            <div class="eco-node" style="--x:50%;--y:12%;--d:.95s">
+              <span class="eco-node__chip"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="10" stroke-dasharray="3 3"/></svg></span>
+              <span class="eco-node__label" data-i18n="eco.node.operations">Operations</span>
+            </div>
+            <div class="eco-node" style="--x:79.5%;--y:26%;--d:1.11s">
+              <span class="eco-node__chip"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 20v-5M12 20V6M18 20v-8M3 20h18"/></svg></span>
+              <span class="eco-node__label" data-i18n="eco.node.reports">Reports</span>
+            </div>
+            <div class="eco-node" style="--x:87%;--y:58.5%;--d:1.27s">
+              <span class="eco-node__chip"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></span>
+              <span class="eco-node__label" data-i18n="eco.node.payroll">Payroll</span>
+            </div>
+            <div class="eco-node" style="--x:66.6%;--y:80%;--d:1.43s">
+              <span class="eco-node__chip"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V7a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v9M3 16h18M3 16v1.5A1.5 1.5 0 0 0 4.5 19h.8a2.2 2.2 0 0 0 4.4 0h4.6a2.2 2.2 0 0 0 4.4 0h.8A1.5 1.5 0 0 0 21 17.5V16"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span>
+              <span class="eco-node__label" data-i18n="eco.node.fleet">Fleet</span>
+            </div>
+            <div class="eco-node" style="--x:33.4%;--y:80%;--d:1.59s">
+              <span class="eco-node__chip"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.2 3.6-5 7-5s6.2 1.8 7 5"/></svg></span>
+              <span class="eco-node__label" data-i18n="eco.node.couriers">Couriers</span>
+            </div>
+            <div class="eco-node" style="--x:13%;--y:58.5%;--d:1.75s">
+              <span class="eco-node__chip"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+              <span class="eco-node__label" data-i18n="eco.node.profitability">Profitability</span>
+            </div>
+            <div class="eco-node" style="--x:20.5%;--y:26%;--d:1.91s">
+              <span class="eco-node__chip"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-2.8 2.8-4.5 5.5-4.5s4.9 1.7 5.5 4.5"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.5 14.6c2.3.3 4.2 1.8 4.9 4.4"/></svg></span>
+              <span class="eco-node__label" data-i18n="eco.node.hr">HR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================ Features ============================ -->
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
@@ -223,13 +317,13 @@
             <p class="mt-2 leading-8 text-muted" data-i18n="feature.1.desc">Upload platform files and see delays, acceptance and ratings for every courier, week by week.</p>
           </article>
           <!-- Feature 2: document expiry -->
-          <article class="card card--hover reveal p-6">
+          <article class="card card--hover reveal p-6" style="--reveal-delay:.06s">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-bright" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg></span>
             <h3 class="mt-5 text-xl font-extrabold" data-i18n="feature.2.title">Document expiry</h3>
             <p class="mt-2 leading-8 text-muted" data-i18n="feature.2.desc">Alerts for iqama, driving licence, insurance and vehicle registration before they expire — so no courier ever works on an invalid document.</p>
           </article>
           <!-- Feature 3: fleet handover -->
-          <article class="card card--hover reveal p-6">
+          <article class="card card--hover reveal p-6" style="--reveal-delay:.12s">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-bright" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v8M3 16h18M3 16v2a1 1 0 0 0 1 1h1a2 2 0 0 0 4 0h6a2 2 0 0 0 4 0h1a1 1 0 0 0 1-1v-2"/><circle cx="7.5" cy="18.5" r="1.6"/><circle cx="16.5" cy="18.5" r="1.6"/></svg></span>
             <h3 class="mt-5 text-xl font-extrabold" data-i18n="feature.3.title">Fleet handover</h3>
             <p class="mt-2 leading-8 text-muted" data-i18n="feature.3.desc">A handover record with six photos at every vehicle change, plus odometer-based maintenance and oil-change alerts.</p>
@@ -241,13 +335,13 @@
             <p class="mt-2 leading-8 text-muted" data-i18n="feature.4.desc">Prepare, approve, then send. Pay is calculated from daily reports, and payslips reach the courier app.</p>
           </article>
           <!-- Feature 5: geofenced attendance -->
-          <article class="card card--hover reveal p-6">
+          <article class="card card--hover reveal p-6" style="--reveal-delay:.06s">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-bright" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
             <h3 class="mt-5 text-xl font-extrabold" data-i18n="feature.5.title">Geofenced attendance</h3>
             <p class="mt-2 leading-8 text-muted" data-i18n="feature.5.desc">Check-ins only inside the geofence, with a verified live selfie — at HQ or at a client site.</p>
           </article>
           <!-- Feature 6: Arabic & English -->
-          <article class="card card--hover reveal p-6">
+          <article class="card card--hover reveal p-6" style="--reveal-delay:.12s">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-bright" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></span>
             <h3 class="mt-5 text-xl font-extrabold" data-i18n="feature.6.title">Arabic &amp; English</h3>
             <p class="mt-2 leading-8 text-muted" data-i18n="feature.6.desc">Full RTL and LTR support in one click — for the manager, the accountant and the courier, each in the language they prefer.</p>
@@ -283,17 +377,17 @@
             <h3 class="mt-5 text-lg font-extrabold" data-i18n="step.1.title">Create your company and add couriers</h3>
             <p class="mt-2 leading-8 text-muted" data-i18n="step.1.desc">Add couriers manually or by Excel import, and share one public application link to receive recruitment applications.</p>
           </li>
-          <li class="card card--hover reveal relative p-6">
+          <li class="card card--hover reveal relative p-6" style="--reveal-delay:.06s">
             <span class="num flex h-11 w-11 items-center justify-center rounded-full step-num text-lg font-bold" aria-hidden="true">2</span>
             <h3 class="mt-5 text-lg font-extrabold" data-i18n="step.2.title">Upload platform reports</h3>
             <p class="mt-2 leading-8 text-muted" data-i18n="step.2.desc">Drop an Excel or CSV file from HungerStation, Jahez, Keeta or Ninja, and Nitaq matches every courier by ID automatically.</p>
           </li>
-          <li class="card card--hover reveal relative p-6">
+          <li class="card card--hover reveal relative p-6" style="--reveal-delay:.12s">
             <span class="num flex h-11 w-11 items-center justify-center rounded-full step-num text-lg font-bold" aria-hidden="true">3</span>
             <h3 class="mt-5 text-lg font-extrabold" data-i18n="step.3.title">Watch operations live</h3>
             <p class="mt-2 leading-8 text-muted" data-i18n="step.3.desc">Acceptance, delays, ratings, documents, attendance and fleet — all on one dashboard, with an alert for anything that needs you.</p>
           </li>
-          <li class="card card--hover reveal relative p-6">
+          <li class="card card--hover reveal relative p-6" style="--reveal-delay:.18s">
             <span class="num flex h-11 w-11 items-center justify-center rounded-full bg-primary-strong text-lg font-bold text-white" aria-hidden="true">4</span>
             <h3 class="mt-5 text-lg font-extrabold" data-i18n="step.4.title">Approve payroll and send it</h3>
             <p class="mt-2 leading-8 text-muted" data-i18n="step.4.desc">Review the sheet, approve it with the accountant then the owner, and send it. The payslip reaches the courier app the same day.</p>
@@ -320,7 +414,7 @@
               <li class="flex gap-2"><span class="text-primary-bright" aria-hidden="true">✓</span><span data-i18n="audience.1.3">Per-courier profitability and per-platform invoices</span></li>
             </ul>
           </article>
-          <article class="card card--hover reveal p-6 sm:p-8">
+          <article class="card card--hover reveal p-6 sm:p-8" style="--reveal-delay:.08s">
             <h3 class="text-xl font-extrabold" data-i18n="audience.2.title">Couriers</h3>
             <p class="mt-3 leading-8 text-muted" data-i18n="audience.2.desc">In the courier app, their day is clear from the morning — their orders, target, payslips, documents and company messages.</p>
             <ul class="mt-5 space-y-3">
@@ -329,7 +423,7 @@
               <li class="flex gap-2"><span class="text-primary-bright" aria-hidden="true">✓</span><span data-i18n="audience.2.3">Documents and selfie check-in</span></li>
             </ul>
           </article>
-          <article class="card card--hover reveal p-6 sm:p-8">
+          <article class="card card--hover reveal p-6 sm:p-8" style="--reveal-delay:.16s">
             <h3 class="text-xl font-extrabold" data-i18n="audience.3.title">Stores &amp; platforms</h3>
             <p class="mt-3 leading-8 text-muted" data-i18n="audience.3.desc">For partners who depend on delivery: a ready, disciplined fleet, with on-time performance you can see in the numbers.</p>
             <ul class="mt-5 space-y-3">
@@ -355,15 +449,15 @@
             <dt class="order-2 mt-2 block text-sm font-bold text-white/70" data-i18n="stat.1.label">Active couriers</dt>
             <dd class="num order-1 text-4xl font-bold sm:text-5xl" data-count="142" data-i18n="stat.1.value">142</dd>
           </div>
-          <div class="reveal flex flex-col rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6">
+          <div class="reveal flex flex-col rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6" style="--reveal-delay:.06s">
             <dt class="order-2 mt-2 block text-sm font-bold text-white/70" data-i18n="stat.2.label">Orders per day</dt>
             <dd class="num order-1 text-4xl font-bold sm:text-5xl" data-count="3284" data-i18n="stat.2.value">3,284</dd>
           </div>
-          <div class="reveal flex flex-col rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6">
+          <div class="reveal flex flex-col rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6" style="--reveal-delay:.12s">
             <dt class="order-2 mt-2 block text-sm font-bold text-white/70" data-i18n="stat.3.label">Of orders on time</dt>
             <dd class="num order-1 text-4xl font-bold sm:text-5xl" data-count="94.1" data-decimals="1" data-suffix="%" data-i18n="stat.3.value">94.1%</dd>
           </div>
-          <div class="reveal flex flex-col rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6">
+          <div class="reveal flex flex-col rounded-[var(--radius-lg)] border border-white/15 bg-white/5 p-6" style="--reveal-delay:.18s">
             <dt class="order-2 mt-2 block text-sm font-bold text-white/70" data-i18n="stat.4.label">Companies on Nitaq</dt>
             <dd class="num order-1 text-4xl font-bold sm:text-5xl" data-count="38" data-i18n="stat.4.value">38</dd>
           </div>
@@ -399,7 +493,7 @@
             <a href="#demo" class="btn btn-secondary mt-8 w-full" data-i18n="plan.cta">Start now</a>
           </article>
           <!-- Business (most popular) -->
-          <article class="card card--hover reveal relative flex flex-col border-2 !border-primary p-6 shadow-lg sm:p-8" aria-label="Business — most popular">
+          <article class="card card--hover reveal relative flex flex-col border-2 !border-primary p-6 shadow-lg sm:p-8" style="--reveal-delay:.08s" aria-label="Business — most popular">
             <p class="absolute -top-3.5 start-6 popular-badge rounded-full px-3 py-1 text-xs font-extrabold" data-i18n="plan.popular">Most popular</p>
             <h3 class="text-xl font-extrabold" data-i18n="plan.2.name">Business</h3>
             <p class="mt-2 text-muted" data-i18n="plan.2.desc">For companies running a fleet every day.</p>
@@ -414,7 +508,7 @@
             <a href="#demo" class="btn btn-primary mt-8 w-full" data-i18n="plan.cta">Start now</a>
           </article>
           <!-- Enterprise -->
-          <article class="card card--hover reveal flex flex-col p-6 sm:p-8">
+          <article class="card card--hover reveal flex flex-col p-6 sm:p-8" style="--reveal-delay:.16s">
             <h3 class="text-xl font-extrabold" data-i18n="plan.3.name">Enterprise</h3>
             <p class="mt-2 text-muted" data-i18n="plan.3.desc">For large, multi-branch operations.</p>
             <p class="mt-6"><span class="text-5xl font-bold" data-i18n="plan.3.price">Custom</span> <span class="font-bold text-muted" data-i18n="plan.3.period">Tailored to you</span></p>

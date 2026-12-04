@@ -1,8 +1,8 @@
 /* ==========================================================================
    Nitaq — main script
    Language switching (en default, ar second), night mode (light
-   default, dark second), mobile menu, reveal-on-scroll, stat counters
-   and the demo-request form.
+   default, dark second), mobile menu, reveal-on-scroll, stat counters,
+   ecosystem diagram and the demo-request form.
    Nothing here is product data: all copy comes from assets/js/i18n.js.
    The language choice persists in localStorage ("nitaq-lang") and the
    mode choice in localStorage ("nitaq-mode"); both are applied before
@@ -163,24 +163,54 @@
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
+  /* --- Ecosystem diagram (plays when scrolled into view, replays) --------
+     The diagram's transitions are driven by the .is-playing class on
+     .eco-diagram: hub draws, spokes draw out one by one, nodes pop in
+     as their spoke arrives, then the web fades in (see the .eco-
+     rules in main.css). Removing the class resets everything to its
+     hidden base state, so scrolling away and back replays the whole
+     sequence. Reduced motion needs no JS: the CSS media query shows
+     the final diagram at once. */
+  var eco = document.querySelector(".eco-diagram");
+  if (eco) {
+    if ("IntersectionObserver" in window) {
+      var ecoObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          eco.classList.toggle("is-playing", entry.isIntersecting);
+        });
+      }, { threshold: 0.35 });
+      ecoObserver.observe(eco);
+    } else {
+      eco.classList.add("is-playing");
+    }
+  }
+
   /* --- Stat counters (animate once, only when visible) ------------------- */
-  function animateCount(el) {
-    var target = parseFloat(el.getAttribute("data-count"));
+  var prefersReducedMotion = "matchMedia" in window &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function formatCount(el, value) {
     var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
     var suffix = el.getAttribute("data-suffix") || "";
+    return value.toLocaleString("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    }) + suffix;
+  }
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
     if (isNaN(target)) return;
+    /* Reduced motion: show the final figure at once, no count-up. */
+    if (prefersReducedMotion) {
+      el.textContent = formatCount(el, target);
+      return;
+    }
     var start = null;
     var duration = 1200;
     function step(timestamp) {
       if (!start) start = timestamp;
       var progress = Math.min((timestamp - start) / duration, 1);
       var eased = 1 - Math.pow(1 - progress, 3);
-      var value = target * eased;
-      el.textContent =
-        value.toLocaleString("en-US", {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals
-        }) + suffix;
+      el.textContent = formatCount(el, target * eased);
       if (progress < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
