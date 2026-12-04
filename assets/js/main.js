@@ -1,11 +1,13 @@
 /* ==========================================================================
    Nitaq — main script
-   Language switching (en default, ar second), mobile menu,
-   reveal-on-scroll, stat counters and the demo-request form.
+   Language switching (en default, ar second), night mode (light
+   default, dark second), mobile menu, reveal-on-scroll, stat counters
+   and the demo-request form.
    Nothing here is product data: all copy comes from assets/js/i18n.js.
-   The language choice persists in localStorage ("nitaq-lang") and is
-   applied before first paint via the inline script in index.html, so
-   the page never flashes the wrong language on reload.
+   The language choice persists in localStorage ("nitaq-lang") and the
+   mode choice in localStorage ("nitaq-mode"); both are applied before
+   first paint via the inline script in the pages, so the page never
+   flashes the wrong language or mode on reload.
    ========================================================================== */
 (function () {
   "use strict";
@@ -13,6 +15,8 @@
   var root = document.documentElement;
   var LANG_KEY = "nitaq-lang";
   var SUPPORTED_LANGS = ["ar", "en"];
+  var MODE_KEY = "nitaq-mode";
+  var SUPPORTED_MODES = ["light", "dark"];
 
   /* --- Helpers ----------------------------------------------------------- */
   function stored(key, fallback) {
@@ -41,6 +45,41 @@
       return null; /* URL API unavailable: ignore the parameter */
     }
   }
+
+  /* --- Night mode --------------------------------------------------------
+     Light is the default for every first-time visitor (the light
+     Signal Blue look is the brand default); a saved choice wins, and
+     ?mode= wins over the saved choice, mirroring ?lang=. The mode is
+     a light/dark choice only — it never brings back brand themes. */
+  function urlMode() {
+    try {
+      var value = new URLSearchParams(window.location.search).get("mode");
+      return SUPPORTED_MODES.indexOf(value) === -1 ? null : value;
+    } catch (e) {
+      return null;
+    }
+  }
+  /* Keeps every mode toggle on the page in sync (header + mobile menu):
+     pressed state and accessible label (which always names the action
+     the button will do). The mobile menu's visible text is a plain
+     data-i18n string, so applyLanguage handles it. */
+  function syncModeToggles() {
+    var dark = root.getAttribute("data-mode") === "dark";
+    var lang = root.lang;
+    document.querySelectorAll("[data-mode-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.setAttribute(
+        "aria-label",
+        t(lang, dark ? "nav.mode.toLight" : "nav.mode.toDark")
+      );
+    });
+  }
+  function applyMode(mode) {
+    if (SUPPORTED_MODES.indexOf(mode) === -1) mode = "light";
+    root.setAttribute("data-mode", mode);
+    store(MODE_KEY, mode);
+    syncModeToggles();
+  }
   function applyLanguage(lang) {
     if (SUPPORTED_LANGS.indexOf(lang) === -1) lang = "en";
     root.lang = lang;
@@ -68,6 +107,9 @@
       if (label) label.textContent = t(lang, "nav.lang.short");
     }
     store(LANG_KEY, lang);
+    /* The mode toggle's accessible label is language-dependent, so
+       re-sync it after a language change. */
+    syncModeToggles();
   }
 
   /* --- Mobile menu ------------------------------------------------------- */
@@ -97,6 +139,13 @@
       applyLanguage(root.lang === "ar" ? "en" : "ar");
     });
   }
+
+  /* --- Wire the night-mode toggles --------------------------------------- */
+  document.querySelectorAll("[data-mode-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyMode(root.getAttribute("data-mode") === "dark" ? "light" : "dark");
+    });
+  });
 
   /* --- Reveal on scroll --------------------------------------------------- */
   var revealEls = document.querySelectorAll(".reveal");
@@ -192,4 +241,7 @@
 
   /* --- Apply the language (?lang=, then the saved choice, then English) - */
   applyLanguage(urlLang() || stored(LANG_KEY, "en"));
+
+  /* --- Apply the mode (?mode=, then the saved choice, then light) ------- */
+  applyMode(urlMode() || stored(MODE_KEY, "light"));
 })();

@@ -26,6 +26,7 @@ module.exports = {
         muted: "var(--color-muted)",
         primary: "var(--color-primary)",
         "primary-strong": "var(--color-primary-strong)",
+        "primary-bright": "var(--color-primary-bright)",
         "primary-soft": "var(--color-primary-soft)",
         accent: "var(--color-accent)",
         "accent-strong": "var(--color-accent-strong)",

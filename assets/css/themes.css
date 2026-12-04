@@ -24,6 +24,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   --color-white: #ffffff;
   --color-success: #0e7a5f;
   --color-danger: #c2272f;
@@ -41,11 +42,17 @@
   --color-muted: #55677f; /* Slate */
   --color-primary: #1263dc; /* Signal Blue — 12% */
   --color-primary-strong: #0e50b8; /* darker signal blue, for white text */
+  --color-primary-bright: #0e50b8; /* primary-coloured TEXT on surfaces:
+    same value as --color-primary-strong in light mode; in night mode
+    it becomes a light sky blue, because the dark button blue is
+    unreadable as text on a dark surface (see the dark block below). */
   --color-primary-soft: #e3eefc; /* signal-blue tint for chips / hovers */
   --color-accent: #3fa2ff; /* Sky Pulse — 8%, highlights only */
   --color-accent-strong: #1263dc; /* accent text on light backgrounds */
   --color-accent-soft: #e8f3ff;
   --color-border: #d5e0ec;
+  --color-on-accent: #08203f; /* text on an accent (Sky Pulse) fill,
+    e.g. the "Most popular" badge — dark ink in both modes. */
   --color-on-dark: #ffffff;
   --color-on-dark-muted: #b9c9dc;
   --color-hero-bg: #08203f;
@@ -59,4 +66,57 @@
   --font-mono: "Noto Sans", system-ui, sans-serif;
   --section-gap: 5.5rem;
   --card-border-width: 1px;
+}
+
+/* --- Night mode (dark) ------------------------------------------------------
+   The SAME Signal Blue brand on dark surfaces — not a new brand theme.
+   The page background is Deep Ink, so the whole page feels like the hero
+   (which is Deep Ink in both modes); cards sit one step lighter so they
+   still read as surfaces, and the hero is a touch darker still so the
+   page keeps a little depth. Radius, typography and spacing are
+   identical to light mode — only colours change.
+
+   Contrast notes (all against their surface):
+   - Body text Cloud on Deep Ink ≈ 14.7:1; muted light slate ≈ 7.9:1.
+   - Buttons keep the dark Signal Blue (#1263DC) so white text stays
+     5.5:1; the primary itself becomes Sky Pulse, which is only ever
+     used for fills, chart strokes and large shapes on dark.
+   - Primary-coloured TEXT on dark surfaces uses --color-primary-bright
+     (#7CC0FF, ≈ 6.8:1 on a card); the dark button blue would be ≈ 2:1
+     there, so --color-primary-strong must never be used as text colour
+     in night mode — use --color-primary-bright instead.
+   - "Most popular" keeps dark ink text on the Sky Pulse badge in both
+     modes (--color-on-accent).
+   Selected by <html data-mode="dark"> (see the pre-paint script in the
+   pages and applyMode() in assets/js/main.js). Default is light: with
+   no data-mode attribute the :root values above apply. The mode is a
+   light/dark choice only — the old brand themes are gone and do not
+   come back with it. */
+[data-mode="dark"] {
+  color-scheme: dark;
+  --color-success: #34c69a;
+  --color-danger: #ff8585;
+  --color-focus: #3fa2ff;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 24px 48px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.4);
+
+  --color-bg: #08203f; /* Deep Ink — 55% */
+  --color-bg-soft: #0b2a52;
+  --color-surface: #0e2c55; /* cards, one step lighter than the page */
+  --color-ink: #f4f8fd; /* Cloud — body text */
+  --color-ink-soft: #d9e6f4;
+  --color-muted: #a5b9d0; /* light slate */
+  --color-primary: #3fa2ff; /* Sky Pulse — fills and strokes on dark */
+  --color-primary-strong: #1263dc; /* buttons: dark blue, white text 5.5:1 */
+  --color-primary-bright: #7cc0ff; /* primary-coloured text on dark */
+  --color-primary-soft: #123a6b; /* dark signal-blue tint for chips */
+  --color-accent: #3fa2ff;
+  --color-accent-strong: #7cc0ff; /* accent text on dark */
+  --color-accent-soft: #123a6b;
+  --color-border: #1e4066;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #b9c9dc;
+  --color-hero-bg: #061a30; /* hero / dark sections, a touch darker than the page */
+  --color-hero-ink: #ffffff;
 }

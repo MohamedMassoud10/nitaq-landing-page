@@ -147,6 +147,15 @@ nitaq-landing/
 - **Theme:** there is exactly one theme. Every colour, radius
   and font on the page is a `var(--color-*)` / `var(--radius-*)` /
   `var(--font-*)` token defined in `themes.css`.
+- **Night mode:** the same Signal Blue theme has a dark variant —
+  Deep Ink page, slightly lighter card surfaces, Cloud text — selected
+  by `<html data-mode="dark">` (tokens in the `[data-mode="dark"]`
+  block of `themes.css`). The moon/sun toggle in the header (and in
+  the mobile menu) switches it; the choice persists in localStorage
+  (`nitaq-mode`), `?mode=` overrides it like `?lang=` does, and the
+  default is light for every first-time visitor. In night mode the
+  header shows the white logo instead of the blue one. This is a
+  light/dark choice only — it does not bring back brand themes.
 - **Language:** `main.js` swaps every `[data-i18n]`, `[data-i18n-aria]`
   and `[data-i18n-placeholder]` string from `i18n.js`, then sets
   `lang` and `dir` on `<html>`. Layout uses logical properties
